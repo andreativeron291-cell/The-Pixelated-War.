@@ -705,6 +705,96 @@
   @media (prefers-reduced-motion:reduce){
     .daily-big-chest.shaking,.daily-day.today,.daily-open-btn.ready{animation:none}
   }
+
+  /* ===== 🚫 BAN + 🙏 RICHIEDI IL RIMUOVO + 💬 CHAT COL ADMIN ===== */
+  #ovBan{z-index:80;background:radial-gradient(700px 420px at 50% -8%,rgba(232,64,47,.55),transparent 60%),rgba(10,6,24,.92);
+    place-items:start center;overflow-y:auto;padding:14px 12px calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .ban-sheet{width:min(460px,100%);margin:auto;background:linear-gradient(180deg,#3a1220,#1d2c52 46%,#16264a);
+    border:4px solid #e8402f;border-radius:24px;box-shadow:0 0 30px rgba(232,64,47,.65),0 18px 44px rgba(0,0,0,.6);
+    padding:22px 18px 18px;text-align:center}
+  .ban-sheet.removed{border-color:#37e08b;box-shadow:0 0 30px rgba(55,224,139,.6),0 18px 44px rgba(0,0,0,.6)}
+  .ban-big-ico{font-size:82px;line-height:1.1;filter:drop-shadow(0 8px 10px rgba(0,0,0,.55));
+    animation:banShake 1.6s ease-in-out infinite}
+  @keyframes banShake{0%,100%{transform:rotate(0)}8%{transform:rotate(-5deg) scale(1.04)}16%{transform:rotate(5deg)}24%{transform:rotate(0)}}
+  .ban-title{font-family:"Press Start 2P",monospace;font-size:21px;line-height:1.55;color:#ff7a6b;
+    text-shadow:0 3px 0 #000,0 0 22px rgba(232,64,47,.8);margin-top:6px}
+  .ban-sheet.removed .ban-title{color:#7dffb0;text-shadow:0 3px 0 #000,0 0 22px rgba(55,224,139,.8)}
+  .ban-who{font-weight:900;font-size:18px;margin-top:8px;overflow-wrap:anywhere}
+  .ban-reason{background:#0a1428;border:3px solid #ff7a6b;border-radius:16px;padding:14px;margin-top:14px;text-align:left}
+  .ban-reason .lbl{font-weight:900;font-size:13px;color:#ffb3a8;letter-spacing:.4px}
+  .ban-reason .txt{font-weight:900;font-size:19px;line-height:1.4;margin-top:4px;overflow-wrap:anywhere;white-space:pre-wrap}
+  .ban-meta{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
+  .ban-meta .cell{background:rgba(10,20,40,.72);border:3px solid rgba(255,255,255,.28);border-radius:16px;padding:11px 8px}
+  .ban-meta .lbl{font-weight:900;font-size:12.5px;color:var(--muted)}
+  .ban-meta .val{font-weight:900;font-size:17.5px;line-height:1.3;margin-top:3px;overflow-wrap:anywhere}
+  .ban-meta .val.perm{color:#ff7a6b}
+  .ban-countdown{margin-top:10px;background:#3a2c07;border:3px solid var(--yellow);border-radius:999px;
+    padding:10px 12px;font-weight:900;font-size:16.5px;color:#fff3c4;line-height:1.35}
+  .ban-appeal-btn{display:block;width:100%;margin-top:16px;min-height:72px;border-radius:18px;padding:14px 10px;
+    background:linear-gradient(180deg,#7ee85a,#2f9e1f 60%,#1a7a2e);border:4px solid #0d3d17;color:#fff;
+    box-shadow:inset 0 4px 0 rgba(255,255,255,.55),0 7px 0 #0d3d17,0 0 22px rgba(88,201,60,.55);
+    font-weight:900;font-size:23px;line-height:1.25;text-shadow:0 2px 0 rgba(0,0,0,.4)}
+  .ban-appeal-btn:active:not(:disabled){transform:translateY(5px);box-shadow:inset 0 4px 0 rgba(255,255,255,.55),0 2px 0 #0d3d17}
+  .ban-appeal-btn:disabled{filter:grayscale(.7) brightness(.7);cursor:default}
+  .ban-appeal-sub{font-weight:800;color:#dbe7ff;font-size:15px;line-height:1.45;margin:10px 2px 0}
+  .ban-enter-btn{display:none;width:100%;margin-top:16px;min-height:72px;border-radius:18px;padding:14px 10px;
+    background:linear-gradient(180deg,#ffe14d,#ffc91f 55%,#ff9d00);border:4px solid #7a4a00;color:#5b3400;
+    box-shadow:inset 0 4px 0 rgba(255,255,255,.75),0 7px 0 #7a4a00;
+    font-family:"Press Start 2P",monospace;font-size:17px;line-height:1.5}
+  .ban-sheet.removed .ban-enter-btn{display:block}
+  .ban-sheet.removed .ban-appeal-btn,.ban-sheet.removed .ban-appeal-sub{display:none}
+  .ban-chat{display:none;margin-top:16px;text-align:left;background:rgba(6,16,40,.72);
+    border:3px solid rgba(255,255,255,.3);border-radius:18px;padding:13px}
+  .ban-chat.on{display:block}
+  .ban-chat-title{font-weight:900;font-size:18px;text-align:center}
+  .ban-chat-status{border-radius:14px;padding:11px 12px;margin-top:10px;font-weight:900;font-size:15.5px;
+    line-height:1.45;text-align:center;background:#3a2c07;border:3px solid var(--yellow);color:#fff3c4}
+  .ban-chat-status.ok{background:#12351f;border-color:#37e08b;color:#dcffe8}
+  .ban-chat-status.bad{background:#5a1408;border-color:#ff7a6b;color:#ffe2dc}
+  .ban-msgs{display:flex;flex-direction:column;gap:9px;margin-top:12px;max-height:46dvh;overflow-y:auto;
+    padding:4px 2px;scrollbar-width:thin}
+  .ban-msg{max-width:88%;border-radius:17px;padding:10px 13px;font-weight:800;font-size:16.5px;line-height:1.42;
+    overflow-wrap:anywhere;white-space:pre-wrap;box-shadow:0 3px 0 rgba(0,0,0,.35)}
+  .ban-msg .who-lbl{display:block;font-size:12.5px;font-weight:900;margin-bottom:3px;opacity:.92}
+  .ban-msg .when{display:block;font-size:11.5px;font-weight:800;margin-top:4px;opacity:.75;text-align:right}
+  .ban-msg.me{align-self:flex-end;background:linear-gradient(180deg,#5db4ff,#1f6fe0);border:3px solid #0d3a7a;color:#fff;
+    border-bottom-right-radius:5px}
+  .ban-msg.admin{align-self:flex-start;background:linear-gradient(180deg,#ffe14d,#ffb03a);border:3px solid #7a4a00;color:#4a2c00;
+    border-bottom-left-radius:5px}
+  .ban-msg.empty{align-self:center;background:#16264a;border:3px dashed rgba(255,255,255,.4);color:var(--muted);
+    text-align:center;max-width:100%}
+  .ban-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .ban-chip{flex:1 1 46%;min-height:52px;border-radius:14px;background:#16264a;color:#fff;font-weight:900;
+    font-size:15.5px;border:3px solid rgba(255,255,255,.35);padding:8px 6px;line-height:1.25}
+  .ban-chip:active{transform:translateY(2px) scale(.98)}
+  .ban-input-row{display:flex;gap:8px;margin-top:11px;align-items:stretch}
+  .ban-input{flex:1;min-width:0;font-family:inherit;font-weight:900;font-size:19px;color:var(--ink);
+    padding:14px 13px;border:3px solid #0e1a36;border-radius:15px;background:#fffdf2;min-height:62px}
+  .ban-input:focus{outline:4px solid var(--yellow)}
+  .ban-send{flex:0 0 86px;border-radius:15px;background:linear-gradient(180deg,#7ee85a,var(--green2));
+    border:3px solid #14540a;color:#fff;font-weight:900;font-size:17px;line-height:1.2;
+    box-shadow:inset 0 3px 0 rgba(255,255,255,.5),0 4px 0 #14540a;text-shadow:0 1px 0 rgba(0,0,0,.4)}
+  .ban-send:disabled,.ban-input:disabled{filter:grayscale(.8) brightness(.72);cursor:default}
+  .ban-logout{display:block;width:100%;margin-top:14px;padding:14px;border-radius:16px;min-height:56px;
+    font-weight:900;font-size:17px;background:#16264a;border:3px solid rgba(255,255,255,.35);color:#fff}
+  @media (max-width:380px){.ban-title{font-size:18px}.ban-big-ico{font-size:66px}
+    .ban-meta{grid-template-columns:1fr}.ban-appeal-btn{font-size:20px}}
+  @media (prefers-reduced-motion:reduce){.ban-big-ico{animation:none}}
+  /* ===== 👑🚫 ADMIN: BAN + CHAT RICHIESTE RIMUOVO ===== */
+  .adm-ban-row{background:#2b0f14;border:3px solid #e8402f;border-radius:16px;padding:12px;margin-top:10px;font-weight:900}
+  .adm-ban-row b{font-size:18px;overflow-wrap:anywhere}
+  .adm-ban-row p{margin:4px 0 0;color:#ffd9d2;font-weight:800;font-size:14.5px;line-height:1.42;overflow-wrap:anywhere}
+  .adm-ban-row .small-btn{width:100%;margin-top:10px;min-height:52px;font-size:16px}
+  .adm-appeal-row{display:flex;align-items:center;gap:11px;width:100%;text-align:left;min-height:64px;
+    background:#16264a;border:3px solid rgba(255,255,255,.3);border-radius:16px;padding:11px 13px;
+    margin-top:10px;font-weight:900;font-size:17px;color:#fff}
+  .adm-appeal-row.unread{border-color:var(--yellow);background:linear-gradient(135deg,#3a2c07,#16264a);
+    box-shadow:0 0 14px rgba(255,201,31,.5)}
+  .adm-appeal-row .grow{flex:1;min-width:0;overflow-wrap:anywhere}
+  .adm-appeal-row small{display:block;color:var(--muted);font-size:13px;font-weight:800;margin-top:2px;
+    line-height:1.35;overflow-wrap:anywhere}
+  .adm-empty{background:#16264a;border:3px dashed rgba(255,255,255,.35);border-radius:16px;padding:14px;
+    margin-top:10px;font-weight:900;text-align:center;color:var(--muted);line-height:1.45}
 </style>
 </head>
 <body>
@@ -1011,7 +1101,13 @@
       <div class="arena-banner"><div class="pix">🆕 AGGIORNAMENTI</div>
         <div class="sub">Tutte le novità del gioco, dalla più nuova alla più vecchia 👇</div></div>
       <div class="panel">
-        <div class="upd newest"><span class="upd-ico">🎟️</span><div>
+        <div class="upd newest"><span class="upd-ico">🛠️</span><div>
+          <b>Bug ban sistemato: durata giusta!</b><br><span class="upd-date">📅 20 dicembre 2026</span>
+          <p>Se l'Admin 👑 sceglie un ban di <b>7 giorni 📅</b>, ora nella schermata BAN 🚫 c'è scritto <b>7 giorni</b> e non più 30 per sbaglio. Vale anche per i ban già creati: la durata si ricava dalla <b>scadenza</b> vera. E nel Pannello Admin puoi scegliere <b>1, 7, 14 o 30 giorni</b>, oppure <b>permanente ♾️</b>.</p></div></div>
+        <div class="upd"><span class="upd-ico">🚫</span><div>
+          <b>Ban, Richiedi il rimuovo e chat col Admin!</b><br><span class="upd-date">📅 20 dicembre 2026</span>
+          <p>Ora l'<b>Admin 👑</b> può <b>bannare</b> un giocatore dal suo sito o dal <b>Pannello Admin</b> nel gioco, scrivendo la <b>ragione</b> 📋 e scegliendo se il ban è <b>permanente ♾️</b> o di <b>1, 7, 14 o 30 giorni 📅</b>. Al giocatore bannato esce la <b>schermata BAN 🚫</b> con ragione e scadenza, e sotto c'è il pulsante verde <b>🙏 RICHIEDI IL RIMUOVO</b>: premendolo si apre una <b>conversazione col Admin 💬</b> — il giocatore chatta dal gioco e l'Admin risponde dal sito o dal Pannello Admin. Se l'Admin toglie il ban, esce <b>🎉 BAN RIMOSSO</b> e si rientra subito in gioco!</p></div></div>
+        <div class="upd"><span class="upd-ico">🎟️</span><div>
           <b>Codici Promozionali!</b><br><span class="upd-date">📅 20 dicembre 2026</span>
           <p>Nel <b>Negozio</b> 🛒 c'è la nuova categoria <b>🎟️ Codici Promozionali</b> (la trovi anche in home): scrivi un codice, premi <b>RISCATTA IL PREMIO</b> e ricevi subito la ricompensa 🎁 — monete 🪙, frammenti 💠, gemme 💎, una carta 🃏 o una bomba 💣. Ogni codice vale <b>una sola volta per account</b>. E c'è una parte segreta che vede <b>solo l'Owner Andre29 👑</b>: da lì crea i codici che vuole, li <b>attiva ✅ o disattiva ⛔</b>, cambia la ricompensa e vede la lista di tutti i suoi codici 📋. I codici online valgono su tutti i telefoni ☁️</p></div></div>
         <div class="upd"><span class="upd-ico">💣</span><div>
@@ -1089,6 +1185,7 @@
         <div class="help-step"><span class="num">📅</span><span><b>Baule Natalizio del Giorno 🎁</b> Nella home c'è il <b>calendario dei bauli</b>: ogni giorno apri <b>un baule gratis</b> (solo <b>uno al giorno per account</b>!) con monete 🪙, frammenti 💠, gemme 💎 e a volte una <b>carta natalizia</b> 🎄. Al <b>Giorno 7</b> la carta natalizia è <b>garantita</b> 👑! Dopo averlo aperto si blocca 🔒 e il conto alla rovescia ⏳ ti dice quando arriva il prossimo: <b>domani a mezzanotte</b> 🌙</span></div>
         <div class="help-step"><span class="num">💣</span><span><b>Bombe atomiche e nucleari!</b> ☢️ Nel <b>Negozio</b> 🛒 trovi la sezione <b>💣 Bombe</b> con <b>35 bombe</b> in ordine di forza, prezzo e rarità: comprale con i frammenti 💠 ed equipaggia la migliore ⭐. In battaglia premi il pulsante <b>💣 x2</b> vicino alla Potenza, poi tocca <b>dove vuoi farla cadere</b> (anche sulle torri rosse!): esplosione a zona 💥 e nemici rallentati dalle radiazioni ☢️. Hai <b>2 bombe a partita</b>, alla prossima si ricaricano! La prima è già tua gratis 🎁</span></div>
         <div class="help-step"><span class="num">🎟️</span><span><b>Codici Promozionali!</b> 🎁 In home o nel <b>Negozio</b> 🛒 trovi la categoria <b>🎟️ Codici Promozionali</b>: scrivi il codice e premi <b>RISCATTA IL PREMIO</b> per ricevere monete 🪙, frammenti 💠, gemme 💎, una carta 🃏 o una bomba 💣. Ogni codice si può usare <b>una sola volta per account</b> ✅. Solo l'<b>Owner Andre29 👑</b> vede la parte segreta per creare i codici, attivarli o disattivarli e scegliere le ricompense!</span></div>
+        <div class="help-step"><span class="num">🚫</span><span><b>Se vieni bannato!</b> 🚫 L'<b>Admin 👑</b> può bannarti dal suo sito o dal Pannello Admin con una <b>ragione</b> 📋: il ban può essere <b>permanente ♾️</b> oppure di <b>1, 7, 14 o 30 giorni 📅</b> (poi scade da solo). Ti esce la <b>schermata BAN</b>: sotto premi <b>🙏 RICHIEDI IL RIMUOVO</b> e si apre la <b>chat col Admin 💬</b>: tu scrivi dal gioco, lui ti risponde dal sito o dal Pannello Admin e può toglierti il ban. Sii educato e spiega bene! 🙏</span></div>
         <button class="small-btn" id="btnSound" style="width:100%">🔊 Suoni: ACCESI</button>
       </div>
       <div class="panel" id="firebaseHelp">
@@ -1244,6 +1341,58 @@
       <button class="small-btn wide" id="admBestDeck">🃏 Metti il MAZZO PIÙ FORTE</button>
       <button class="small-btn gold wide" id="admAllPower">👑 TUTTO INFINITO: monete, frammenti, gemme e Potenza ∞ + sblocca tutto + mazzo più forte!</button>
     </div>
+    <div class="admin-sec">🚫 Banna un giocatore</div>
+    <p class="note" id="admBanNote" style="margin-top:2px">Scegli il giocatore, scrivi la <b>ragione</b> e la <b>durata</b>: a lui esce la schermata <b>BAN 🚫</b> con sotto <b>🙏 RICHIEDI IL RIMUOVO</b> e la chat con te 💬</p>
+    <label class="auth-label" for="admBanPlayer">👤 Giocatore da bannare</label>
+    <select class="auth-input promo-select" id="admBanPlayer" aria-label="Giocatore da bannare"></select>
+    <label class="auth-label" for="admBanReason">📋 Ragione del ban</label>
+    <input class="auth-input" id="admBanReason" type="text" value="" maxlength="200"
+      autocomplete="off" placeholder="Es. Insulti in chat">
+    <div class="ban-chips" id="admBanReasonChips">
+      <button type="button" class="ban-chip" data-adm-reason="Insulti e parolacce in chat 🤬">🤬 Insulti in chat</button>
+      <button type="button" class="ban-chip" data-adm-reason="Trucchi / cheat in battaglia 🕵️">🕵️ Trucchi / cheat</button>
+      <button type="button" class="ban-chip" data-adm-reason="Spam continuo 📢">📢 Spam</button>
+      <button type="button" class="ban-chip" data-adm-reason="Comportamento scorretto verso gli altri giocatori 😡">😡 Scorretto</button>
+    </div>
+    <div class="gift-label">⏱️ Quanto dura il ban?</div>
+    <div class="gift-kinds">
+      <button type="button" class="gift-kind" data-adm-ban-days="1">📅 1 GIORNO</button>
+      <button type="button" class="gift-kind" data-adm-ban-days="7">📅 7 GIORNI</button>
+      <button type="button" class="gift-kind" data-adm-ban-days="14">📅 14 GIORNI</button>
+      <button type="button" class="gift-kind sel" data-adm-ban-days="30">📅 30 GIORNI</button>
+      <button type="button" class="gift-kind" id="admBanPerm" style="grid-column:1/-1">♾️ PERMANENTE</button>
+    </div>
+    <button type="button" class="ban-appeal-btn" id="btnAdmBan"
+      style="background:linear-gradient(180deg,#ff7a6b,#e8402f 60%,#8a1420);border-color:#5e0a0a;box-shadow:inset 0 4px 0 rgba(255,255,255,.55),0 7px 0 #5e0a0a,0 0 22px rgba(232,64,47,.55)">🚫 BANNA IL GIOCATORE</button>
+    <div class="gift-msg" id="admBanMsg" role="alert"></div>
+    <div class="admin-sec">📋 Giocatori bannati ora</div>
+    <div id="admBanList"></div>
+    <div class="admin-sec">💬 Richieste di rimuovo (chat)</div>
+    <p class="note" style="margin-top:2px">Tocca una conversazione per <b>rispondere</b>, <b>accettare e sbannare ✅</b> o <b>chiuderla 🔒</b>.</p>
+    <div id="admAppealList"></div>
+    <div class="ban-chat" id="admAppealChat">
+      <div class="ban-chat-title" id="admAppealTitle">💬 Conversazione</div>
+      <div class="ban-chat-status" id="admAppealStatus">💬 Scrivi la risposta qui sotto 👇</div>
+      <div class="ban-msgs" id="admAppealMsgs" aria-live="polite"></div>
+      <div class="ban-chips">
+        <button type="button" class="ban-chip" data-adm-phrase="Ciao! Ho letto la tua richiesta 👀">Ciao, ho letto 👀</button>
+        <button type="button" class="ban-chip" data-adm-phrase="Se prometti di rispettare le regole, ti tolgo il ban 🤞">Prometti? 🤞</button>
+        <button type="button" class="ban-chip" data-adm-phrase="Per ora il ban resta. Riprova più avanti ⏳">Il ban resta ⏳</button>
+        <button type="button" class="ban-chip" data-adm-phrase="Ok, ti tolgo il ban. Mi raccomando! 🙏">Ok, tolgo il ban 🙏</button>
+      </div>
+      <div class="ban-input-row">
+        <input class="ban-input" id="admAppealInput" type="text" value="" maxlength="500"
+          autocomplete="off" placeholder="Rispondi al giocatore…" aria-label="Risposta al giocatore">
+        <button type="button" class="ban-send" id="btnAdmAppealSend">MANDA<br>➤</button>
+      </div>
+      <div class="admin-grid">
+        <button type="button" class="small-btn wide" id="btnAdmAppealAccept">✅ ACCETTA E SBANNA</button>
+        <button type="button" class="small-btn red" id="btnAdmAppealCloseConv">🔒 Chiudi conversazione</button>
+        <button type="button" class="small-btn blue" id="btnAdmAppealBack">⬅️ Tutte le chat</button>
+      </div>
+    </div>
+    <button type="button" class="small-btn cyan" id="btnAdmBanRefresh"
+      style="width:100%;min-height:54px;font-size:16px;margin-top:14px">🔄 Aggiorna bannati e chat</button>
     <button class="ghost-btn" id="btnAdminClose">Chiudi ✖️</button>
   </div>
 </div>
@@ -1277,6 +1426,46 @@
   </div>
 </div>
 
+
+<!-- 🚫 SCHERMATA BAN: ragione, permanente/30 giorni, Richiedi il rimuovo, chat col Admin -->
+<div class="overlay" id="ovBan" role="dialog" aria-modal="true" aria-label="Account bannato">
+  <div class="ban-sheet" id="banSheet">
+    <div class="ban-big-ico" id="banBigIco" aria-hidden="true">🚫</div>
+    <div class="ban-title" id="banTitle">SEI STATO<br>BANNATO!</div>
+    <div class="ban-who" id="banWho"></div>
+    <div class="ban-reason">
+      <div class="lbl">📋 RAGIONE DEL BAN</div>
+      <div class="txt" id="banReason">—</div>
+    </div>
+    <div class="ban-meta">
+      <div class="cell"><div class="lbl">⏱️ DURATA</div><div class="val" id="banDuration">—</div></div>
+      <div class="cell"><div class="lbl">📅 SCADENZA</div><div class="val" id="banExpiry">—</div></div>
+    </div>
+    <div class="ban-countdown" id="banCountdown" style="display:none"></div>
+    <button type="button" class="ban-appeal-btn" id="btnBanAppeal">🙏 RICHIEDI IL RIMUOVO</button>
+    <p class="ban-appeal-sub">Premi il pulsante verde: si apre una <b>conversazione col Admin 👑</b>.
+      Tu scrivi da qui, dal gioco 💬, e l'Admin ti risponde dal suo sito.</p>
+    <button type="button" class="ban-enter-btn" id="btnBanEnter">ENTRA NEL GIOCO ▶️</button>
+    <div class="ban-chat" id="banChat">
+      <div class="ban-chat-title">💬 Conversazione col Admin 👑</div>
+      <div class="ban-chat-status" id="banChatStatus">⏳ Richiesta inviata! Aspetta la risposta dell'Admin…</div>
+      <div class="ban-msgs" id="banMsgs" aria-live="polite"></div>
+      <div class="ban-chips" id="banChips">
+        <button type="button" class="ban-chip" data-ban-phrase="Scusa Admin 🙏">Scusa 🙏</button>
+        <button type="button" class="ban-chip" data-ban-phrase="Non lo faccio più, prometto! 🤞">Non lo faccio più 🤞</button>
+        <button type="button" class="ban-chip" data-ban-phrase="Potete togliermi il ban, per favore? 🙏">Toglimi il ban 🙏</button>
+        <button type="button" class="ban-chip" data-ban-phrase="Secondo me è stato un errore 😢">È stato un errore 😢</button>
+      </div>
+      <div class="ban-input-row">
+        <input class="ban-input" id="banInput" type="text" value="" maxlength="500"
+          autocomplete="off" placeholder="Scrivi all'Admin…" aria-label="Scrivi un messaggio all'Admin">
+        <button type="button" class="ban-send" id="btnBanSend">MANDA<br>➤</button>
+      </div>
+    </div>
+    <button type="button" class="ban-logout" id="btnBanLogout">🚪 Esci / cambia account</button>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
@@ -1289,7 +1478,7 @@
    ✅ Questa config web e' PUBBLICA, non e' una password:
       la sicurezza la fanno Authentication + Regole Firestore
       (le regole da pubblicare sono nel file
-      data:text/plain;base64,VEhFIFBJWEVMQVRFRCBXQVIg4oCUIFNBTFZBVEFHR0lPIE9OTElORSBDT04gRklSRUJBU0UgKEFUVElWTyEpCj09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09CgpJbCBnaW9jbyBlJyBnaWEnIGNvbGxlZ2F0byBhbCBwcm9nZXR0byBGaXJlYmFzZQoidGhlLXBpeGVsYXRlZC13YXIiOiBsYSBjb25maWcgd2ViIHB1YmJsaWNhIGUnIGdpYScgaW5zZXJpdGEKaW4gaW5kZXguaHRtbC4gQWNjb3VudCwgcHJvZ3Jlc3NpLCBjbGFzc2lmaWNhLCByZWdhbGksIHN0YW56ZSBtdWx0aXBsYXllcgplIGNvZGljaSBwcm9tb3ppb25hbGkgc29ubyB1Z3VhbGkgc3UgdHV0dGkgaSB0ZWxlZm9uaSBlIGlsIGdpb2NvCmZ1bnppb25hIHN1IEdpdEh1YiBQYWdlcy4KCkxhIGNvbmZpZyB3ZWIgZScgUFVCQkxJQ0EsIG5vbiBlJyB1bmEgcGFzc3dvcmQ6IHB1bycgc3RhcmUgc3UKR2l0SHViLiBMYSBzaWN1cmV6emEgbGEgZmFubm8gQXV0aGVudGljYXRpb24gKyBSZWdvbGUgRmlyZXN0b3JlLgpOT04gaW5jb2xsYXJlIG1haSBjaGlhdmkgcHJpdmF0ZSBvIGZpbGUgInNlcnZpY2UgYWNjb3VudCIuCgpQQVNTSSBVTkEgVEFOVFVNIE5FTExBIENPTlNPTEUgKGNvbnNvbGUuZmlyZWJhc2UuZ29vZ2xlLmNvbSkKLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tCjEpICJBdXRoZW50aWNhdGlvbiIgLT4gIlNpZ24taW4gbWV0aG9kIiAtPiAiRW1haWwvcGFzc3dvcmQiCiAgIGRldmUgZXNzZXJlIEFUVElWTy4KICAgUG9pICJBdXRoZW50aWNhdGlvbiIgLT4gIlNldHRpbmdzIiAtPiAiQXV0aG9yaXplZCBkb21haW5zIjoKICAgYWdnaXVuZ2kgaWwgdHVvIGRvbWluaW8gR2l0SHViLCBlcy4gdHVvbm9tZS5naXRodWIuaW8KCjIpICJGaXJlc3RvcmUgRGF0YWJhc2UiIC0+IHNjaGVkYSAiUmVnb2xlIiAtPiBjYW5jZWxsYSB0dXR0bywKICAgaW5jb2xsYSBsZSByZWdvbGUgcXVpIHNvdHRvIGUgcHJlbWkgIlB1YmJsaWNhIi4KICAgQVRURU5aSU9ORTogc2VuemEgcXVlc3RlIHJlZ29sZSBwdWJibGljYXRlLCByZWdpc3RyYXppb25lLAogICBjbGFzc2lmaWNhLCByZWdhbGkgZSBtdWx0aXBsYXllciBjb24gY29kaWNpIHN0YW56YSByZXN0YW5vCiAgIGJsb2NjYXRpLiBTZSBhdmV2aSBnaWEnIGluY29sbGF0byBsZSB2ZWNjaGllIHJlZ29sZSwgcmVpbmNvbGxhCiAgIHF1ZXN0ZSBudW92ZSAoaGFubm8gbGEgcGFydGUgInJvb21zIiBwZXIgbGUgc3RhbnplIG11bHRpcGxheWVyCiAgIGUgbGEgcGFydGUgInByb21vQ29kZXMiIHBlciBpIGNvZGljaSBwcm9tb3ppb25hbGkgZGVsbCdPd25lcikKICAgZSBwcmVtaSBkaSBudW92byAiUHViYmxpY2EiLgoKMykgQ2FyaWNhIGluZGV4Lmh0bWwgKGUgbGEgY2FydGVsbGEgYXNzZXRzKSBzdSBHaXRIdWIgUGFnZXMuCiAgIFJlZ2lzdHJhdGkgbmVsIGdpb2NvIGNvbiBub21lIHVuaWNvICsgZW1haWwgKyBwYXNzd29yZC4KICAgUGVyIGRpdmVudGFyZSBBZG1pbiBvbmxpbmU6IEZpcmVzdG9yZSAtPiBjb2xsZXppb25lCiAgICJwcm9maWxlcyIgLT4gaWwgdHVvIGRvY3VtZW50byAtPiBjYW1wbyBpc0FkbWluID0gdHJ1ZS4KCkNPTUUgRlVOWklPTkEKLS0tLS0tLS0tLS0tLQotIFJlZ2lzdHJhemlvbmU6IG5vbWUgdW5pY28gKyBlbWFpbCB1bmljYSArIHBhc3N3b3JkIChtaW4uIDYpLgogIFNlIG5vbWUgbyBlbWFpbCBzb25vIGdpYScgcHJlc2ksIGlsIGdpb2NvIGxvIGRpY2Ugc3ViaXRvLgogIEFsbGEgcHJpbWEgcmVnaXN0cmF6aW9uZSBvbmxpbmUgc3UgdW4gdGVsZWZvbm8sIGkgcHJvZ3Jlc3NpCiAgZGVsIHZlY2NoaW8gYWNjb3VudCBsb2NhbGUgdmVuZ29ubyBwb3J0YXRpIG9ubGluZS4KLSBBY2Nlc3NvOiBlbWFpbCArIHBhc3N3b3JkLCBzdSBxdWFsc2lhc2kgdGVsZWZvbm8uCi0gUHJvZ3Jlc3NpIChtb25ldGUsIGZyYW1tZW50aSwgZ2VtbWUsIHRyb2ZlaSwgY2FydGUsIG1henpvKQogIHNhbHZhdGkgb25saW5lIGluIEZpcmVzdG9yZTogY29sbGV6aW9uaSBwcm9maWxlcyArIHNhdmVzLgotIENsYXNzaWZpY2Egb25saW5lIGluIHRlbXBvIHJlYWxlIChjb2xsZXppb25lIHByb2ZpbGVzKS4KLSBSZWdhbGkgb25saW5lIChjb2xsZXppb25lIGdpZnRzKTogYXJyaXZhbm8gbmVsbCdhY2NvdW50CiAgZGVsbCdhbHRybyBnaW9jYXRvcmUgYW5jaGUgc3UgdW4gYWx0cm8gdGVsZWZvbm8uCi0gU2UgRmlyZWJhc2Ugbm9uIGUnIHJhZ2dpdW5naWJpbGUgKG5pZW50ZSBpbnRlcm5ldCksIGlsIGdpb2NvCiAgcmlwaWVnYSBzdWwgc2FsdmF0YWdnaW8gbG9jYWxlIHN1IHF1ZWwgdGVsZWZvbm8uCi0gTVVMVElQTEFZRVIgMSBWUyAxIENPTiBDT0RJQ0kgU1RBTlpBOiBuZWxsYSBob21lIHByZW1pCiAgIkdJT0NBIENPTiBVTiBBTUlDTyIuIFVubyBjcmVhIGxhIHN0YW56YSBlIHJpY2V2ZSB1biBjb2RpY2UKICBkaSA0IGxldHRlcmUsIGwnYWx0cm8gZW50cmEgY29uIHF1ZWwgY29kaWNlLiBOZWxsYSBsb2JieSBzaQogIHZlZG9ubyBpIG5vbWk6IHF1YW5kbyB0dXR0aSBlIGR1ZSBwcmVtb25vIFBST05UTywgbGEgYmF0dGFnbGlhCiAgcGFydGUgaW4gZGlyZXR0YSBzdSBkdWUgdGVsZWZvbmkgKGNvbGxlemlvbmUgInJvb21zIiwgY29uCiAgbW9zc2UgZSBzdGF0byBzaW5jcm9uaXp6YXRpOiB0cnVwcGUsIGNhcnRlLCB0b3JyaSBlIHRlbXBvKS4KICBDaGkgdmluY2UgcHJlbmRlICszMCB0cm9mZWksIGNoaSBwZXJkZSAtMTUuIEEgZmluZSBiYXR0YWdsaWEKICBjJ2UnIGxhIFJJVklOQ0lUQSBjb24gbG8gc3Rlc3NvIGNvZGljZS4gU2VydmUgYWNjb3VudCBvbmxpbmUKICBlIGludGVybmV0IHN1IHR1dHRpIGUgZHVlIGkgdGVsZWZvbmkuCi0gQ09ESUNJIFBST01PWklPTkFMSSAoY29sbGV6aW9uZSAicHJvbW9Db2RlcyIpOiBuZWwgTmVnb3ppbywKICBjYXRlZ29yaWEgIkNvZGljaSBQcm9tb3ppb25hbGkiLCB0dXR0aSBzY3Jpdm9ubyB1biBjb2RpY2UgZQogIHJpY2V2b25vIGxhIHJpY29tcGVuc2EgdW5hIHNvbGEgdm9sdGEgcGVyIGFjY291bnQuIExhIHBhcnRlCiAgZGkgZ2VzdGlvbmUgbGEgdmVkZSBTT0xPIGwnT3duZXIgQW5kcmUyOSAoQWRtaW4pOiBjcmVhIGkKICBjb2RpY2ksIGxpIGF0dGl2YS9kaXNhdHRpdmEsIHNjZWdsaWUgbGEgcmljb21wZW5zYSAobW9uZXRlLAogIGZyYW1tZW50aSwgZ2VtbWUsIGNhcnRhIG8gYm9tYmEpIGUgdmVkZSBsYSBsaXN0YSBjb21wbGV0YS4KICBMZSByZWdvbGUgcXVpIHNvdHRvIGZhbm5vIGNyZWFyZS9tb2RpZmljYXJlL2VsaW1pbmFyZS9lbGVuY2FyZQogIGkgY29kaWNpIHNvbG8gYWxsJ093bmVyIChwcm9maWxvIGNvbiBub21lIEFuZHJlMjkgbwogIGlzQWRtaW49dHJ1ZSk7IGdsaSBhbHRyaSBnaW9jYXRvcmkgcG9zc29ubyBzb2xvIGxlZ2dlcmUgaWwKICBzaW5nb2xvIGNvZGljZSBjaGUgc2NyaXZvbm8gZSBzZWduYXJlIGNoZSBsbyBoYW5ubyB1c2F0by4KICBTZW56YSBsZSBudW92ZSByZWdvbGUgcHViYmxpY2F0ZSwgaSBjb2RpY2kgZnVuemlvbmFubyBzb2xvCiAgaW4gbG9jYWxlIHN1bCB0ZWxlZm9ubyBkZWxsJ093bmVyLgoKUkVHT0xFIEZJUkVTVE9SRSBEQSBQVUJCTElDQVJFCi0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLQpydWxlc192ZXJzaW9uID0gJzInOwpzZXJ2aWNlIGNsb3VkLmZpcmVzdG9yZSB7CiAgbWF0Y2ggL2RhdGFiYXNlcy97ZGF0YWJhc2V9L2RvY3VtZW50cyB7CiAgICBmdW5jdGlvbiBzaWduZWRJbigpIHsgcmV0dXJuIHJlcXVlc3QuYXV0aCAhPSBudWxsOyB9CiAgICBmdW5jdGlvbiBpc093bmVyKHVpZCkgeyByZXR1cm4gc2lnbmVkSW4oKSAmJiByZXF1ZXN0LmF1dGgudWlkID09IHVpZDsgfQogICAgZnVuY3Rpb24gaXNQcm9tb093bmVyKCkgewogICAgICByZXR1cm4gc2lnbmVkSW4oKQogICAgICAgICYmIGV4aXN0cygvZGF0YWJhc2VzLyQoZGF0YWJhc2UpL2RvY3VtZW50cy9wcm9maWxlcy8kKHJlcXVlc3QuYXV0aC51aWQpKQogICAgICAgICYmIChnZXQoL2RhdGFiYXNlcy8kKGRhdGFiYXNlKS9kb2N1bWVudHMvcHJvZmlsZXMvJChyZXF1ZXN0LmF1dGgudWlkKSkuZGF0YS5uYW1lID09ICdBbmRyZTI5JwogICAgICAgICAgICB8fCBnZXQoL2RhdGFiYXNlcy8kKGRhdGFiYXNlKS9kb2N1bWVudHMvcHJvZmlsZXMvJChyZXF1ZXN0LmF1dGgudWlkKSkuZGF0YS5pc0FkbWluID09IHRydWUpOwogICAgfQogICAgbWF0Y2ggL3VzZXJuYW1lcy97bmFtZUtleX0gewogICAgICBhbGxvdyByZWFkOiBpZiB0cnVlOwogICAgICBhbGxvdyBjcmVhdGU6IGlmIHNpZ25lZEluKCkKICAgICAgICAmJiByZXF1ZXN0LnJlc291cmNlLmRhdGEudWlkID09IHJlcXVlc3QuYXV0aC51aWQKICAgICAgICAmJiByZXF1ZXN0LnJlc291cmNlLmRhdGEubmFtZUtleSA9PSBuYW1lS2V5OwogICAgICBhbGxvdyB1cGRhdGUsIGRlbGV0ZTogaWYgZmFsc2U7CiAgICB9CiAgICBtYXRjaCAvcHJvZmlsZXMve3VpZH0gewogICAgICBhbGxvdyByZWFkOiBpZiBzaWduZWRJbigpOwogICAgICBhbGxvdyBjcmVhdGU6IGlmIGlzT3duZXIodWlkKSAmJiByZXF1ZXN0LnJlc291cmNlLmRhdGEuaXNBZG1pbiA9PSBmYWxzZTsKICAgICAgYWxsb3cgdXBkYXRlOiBpZiBpc093bmVyKHVpZCkKICAgICAgICAmJiByZXF1ZXN0LnJlc291cmNlLmRhdGEuaXNBZG1pbiA9PSByZXNvdXJjZS5kYXRhLmlzQWRtaW47CiAgICAgIGFsbG93IGRlbGV0ZTogaWYgZmFsc2U7CiAgICB9CiAgICBtYXRjaCAvc2F2ZXMve3VpZH0gewogICAgICBhbGxvdyByZWFkLCB3cml0ZTogaWYgaXNPd25lcih1aWQpOwogICAgfQogICAgbWF0Y2ggL2dpZnRzL3tnaWZ0SWR9IHsKICAgICAgYWxsb3cgcmVhZDogaWYgc2lnbmVkSW4oKQogICAgICAgICYmIChyZXNvdXJjZS5kYXRhLmZyb21VaWQgPT0gcmVxdWVzdC5hdXRoLnVpZAogICAgICAgICAgICAgfHwgcmVzb3VyY2UuZGF0YS50b1VpZCA9PSByZXF1ZXN0LmF1dGgudWlkKTsKICAgICAgYWxsb3cgY3JlYXRlOiBpZiBzaWduZWRJbigpCiAgICAgICAgJiYgcmVxdWVzdC5yZXNvdXJjZS5kYXRhLmZyb21VaWQgPT0gcmVxdWVzdC5hdXRoLnVpZAogICAgICAgICYmIHJlcXVlc3QucmVzb3VyY2UuZGF0YS50b1VpZCAhPSByZXF1ZXN0LmF1dGgudWlkCiAgICAgICAgJiYgcmVxdWVzdC5yZXNvdXJjZS5kYXRhLmNsYWltZWQgPT0gZmFsc2U7CiAgICAgIGFsbG93IHVwZGF0ZTogaWYgc2lnbmVkSW4oKQogICAgICAgICYmIHJlc291cmNlLmRhdGEudG9VaWQgPT0gcmVxdWVzdC5hdXRoLnVpZAogICAgICAgICYmIHJlcXVlc3QucmVzb3VyY2UuZGF0YS5kaWZmKHJlc291cmNlLmRhdGEpCiAgICAgICAgICAgICAuYWZmZWN0ZWRLZXlzKCkuaGFzT25seShbJ2NsYWltZWQnLCdjbGFpbWVkQXQnLCdzZWVuJ10pOwogICAgICBhbGxvdyBkZWxldGU6IGlmIGZhbHNlOwogICAgfQogICAgbWF0Y2ggL3Jvb21zL3tyb29tSWR9IHsKICAgICAgYWxsb3cgcmVhZDogaWYgc2lnbmVkSW4oKTsKICAgICAgYWxsb3cgY3JlYXRlOiBpZiBzaWduZWRJbigpCiAgICAgICAgJiYgcmVxdWVzdC5yZXNvdXJjZS5kYXRhLmhvc3RVaWQgPT0gcmVxdWVzdC5hdXRoLnVpZAogICAgICAgICYmIHJlcXVlc3QucmVzb3VyY2UuZGF0YS5zdGF0dXMgPT0gJ2xvYmJ5JzsKICAgICAgYWxsb3cgdXBkYXRlOiBpZiBzaWduZWRJbigpCiAgICAgICAgJiYgKHJlc291cmNlLmRhdGEuaG9zdFVpZCA9PSByZXF1ZXN0LmF1dGgudWlkCiAgICAgICAgICAgICB8fCByZXNvdXJjZS5kYXRhLmd1ZXN0VWlkID09IHJlcXVlc3QuYXV0aC51aWQKICAgICAgICAgICAgIHx8IChyZXNvdXJjZS5kYXRhLnN0YXR1cyA9PSAnbG9iYnknCiAgICAgICAgICAgICAgICAgJiYgcmVzb3VyY2UuZGF0YS5ndWVzdFVpZCA9PSBudWxsCiAgICAgICAgICAgICAgICAgJiYgcmVxdWVzdC5yZXNvdXJjZS5kYXRhLmd1ZXN0VWlkID09IHJlcXVlc3QuYXV0aC51aWQpKTsKICAgICAgYWxsb3cgZGVsZXRlOiBpZiBmYWxzZTsKICAgICAgbWF0Y2ggL21vdmVzL3ttb3ZlSWR9IHsKICAgICAgICBhbGxvdyByZWFkOiBpZiBzaWduZWRJbigpOwogICAgICAgIGFsbG93IGNyZWF0ZTogaWYgc2lnbmVkSW4oKQogICAgICAgICAgJiYgcmVxdWVzdC5yZXNvdXJjZS5kYXRhLnVpZCA9PSByZXF1ZXN0LmF1dGgudWlkOwogICAgICAgIGFsbG93IHVwZGF0ZSwgZGVsZXRlOiBpZiBmYWxzZTsKICAgICAgfQogICAgICBtYXRjaCAvc3RhdGUve3N0YXRlSWR9IHsKICAgICAgICBhbGxvdyByZWFkOiBpZiBzaWduZWRJbigpOwogICAgICAgIGFsbG93IHdyaXRlOiBpZiBzaWduZWRJbigpCiAgICAgICAgICAmJiBnZXQoL2RhdGFiYXNlcy8kKGRhdGFiYXNlKS9kb2N1bWVudHMvcm9vbXMvJChyb29tSWQpKQogICAgICAgICAgICAgICAuZGF0YS5ob3N0VWlkID09IHJlcXVlc3QuYXV0aC51aWQ7CiAgICAgIH0KICAgIH0KICAgIG1hdGNoIC9wcm9tb0NvZGVzL3tjb2RlfSB7CiAgICAgIC8vIEkgZ2lvY2F0b3JpIGxlZ2dvbm8gc29sbyBpbCBzaW5nb2xvIGNvZGljZSBjaGUgc2NyaXZvbm87CiAgICAgIC8vIGxhIGxpc3RhIGNvbXBsZXRhIGxhIHZlZGUgc29sbyBsJ093bmVyLgogICAgICBhbGxvdyBnZXQ6IGlmIHNpZ25lZEluKCk7CiAgICAgIGFsbG93IGxpc3Q6IGlmIGlzUHJvbW9Pd25lcigpOwogICAgICBhbGxvdyBjcmVhdGUsIGRlbGV0ZTogaWYgaXNQcm9tb093bmVyKCk7CiAgICAgIGFsbG93IHVwZGF0ZTogaWYgaXNQcm9tb093bmVyKCkKICAgICAgICB8fCAoc2lnbmVkSW4oKQogICAgICAgICAgICAmJiByZXF1ZXN0LnJlc291cmNlLmRhdGEuZGlmZihyZXNvdXJjZS5kYXRhKQogICAgICAgICAgICAgICAgIC5hZmZlY3RlZEtleXMoKS5oYXNPbmx5KFsncmVkZWVtZWRDb3VudCddKQogICAgICAgICAgICAmJiByZXF1ZXN0LnJlc291cmNlLmRhdGEucmVkZWVtZWRDb3VudAogICAgICAgICAgICAgICAgID09IHJlc291cmNlLmRhdGEucmVkZWVtZWRDb3VudCArIDEpOwogICAgfQogIH0KfQo=).
+      data:text/plain;base64,VEhFIFBJWEVMQVRFRCBXQVIg4oCUIFNBTFZBVEFHR0lPIE9OTElORSBDT04gRklSRUJBU0UgKEFUVElWTyEpCj09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09CgpJbCBnaW9jbyBlJyBnaWEnIGNvbGxlZ2F0byBhbCBwcm9nZXR0byBGaXJlYmFzZQoidGhlLXBpeGVsYXRlZC13YXIiOiBsYSBjb25maWcgd2ViIHB1YmJsaWNhIGUnIGdpYScgaW5zZXJpdGEKaW4gaW5kZXguaHRtbC4gQWNjb3VudCwgcHJvZ3Jlc3NpLCBjbGFzc2lmaWNhLCByZWdhbGksIHN0YW56ZSBtdWx0aXBsYXllcgplIGNvZGljaSBwcm9tb3ppb25hbGkgc29ubyB1Z3VhbGkgc3UgdHV0dGkgaSB0ZWxlZm9uaSBlIGlsIGdpb2NvCmZ1bnppb25hIHN1IEdpdEh1YiBQYWdlcy4KCkxhIGNvbmZpZyB3ZWIgZScgUFVCQkxJQ0EsIG5vbiBlJyB1bmEgcGFzc3dvcmQ6IHB1bycgc3RhcmUgc3UKR2l0SHViLiBMYSBzaWN1cmV6emEgbGEgZmFubm8gQXV0aGVudGljYXRpb24gKyBSZWdvbGUgRmlyZXN0b3JlLgpOT04gaW5jb2xsYXJlIG1haSBjaGlhdmkgcHJpdmF0ZSBvIGZpbGUgInNlcnZpY2UgYWNjb3VudCIuCgpQQVNTSSBVTkEgVEFOVFVNIE5FTExBIENPTlNPTEUgKGNvbnNvbGUuZmlyZWJhc2UuZ29vZ2xlLmNvbSkKLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tCjEpICJBdXRoZW50aWNhdGlvbiIgLT4gIlNpZ24taW4gbWV0aG9kIiAtPiAiRW1haWwvcGFzc3dvcmQiCiAgIGRldmUgZXNzZXJlIEFUVElWTy4KICAgUG9pICJBdXRoZW50aWNhdGlvbiIgLT4gIlNldHRpbmdzIiAtPiAiQXV0aG9yaXplZCBkb21haW5zIjoKICAgYWdnaXVuZ2kgaWwgdHVvIGRvbWluaW8gR2l0SHViLCBlcy4gdHVvbm9tZS5naXRodWIuaW8KCjIpICJGaXJlc3RvcmUgRGF0YWJhc2UiIC0+IHNjaGVkYSAiUmVnb2xlIiAtPiBjYW5jZWxsYSB0dXR0bywKICAgaW5jb2xsYSBsZSByZWdvbGUgcXVpIHNvdHRvIGUgcHJlbWkgIlB1YmJsaWNhIi4KICAgQVRURU5aSU9ORTogc2VuemEgcXVlc3RlIHJlZ29sZSBwdWJibGljYXRlLCByZWdpc3RyYXppb25lLAogICBjbGFzc2lmaWNhLCByZWdhbGkgZSBtdWx0aXBsYXllciBjb24gY29kaWNpIHN0YW56YSByZXN0YW5vCiAgIGJsb2NjYXRpLiBTZSBhdmV2aSBnaWEnIGluY29sbGF0byBsZSB2ZWNjaGllIHJlZ29sZSwgcmVpbmNvbGxhCiAgIHF1ZXN0ZSBudW92ZSAoaGFubm8gbGEgcGFydGUgInJvb21zIiBwZXIgbGUgc3RhbnplIG11bHRpcGxheWVyLAogICBsYSBwYXJ0ZSAicHJvbW9Db2RlcyIgcGVyIGkgY29kaWNpIHByb21vemlvbmFsaSBkZWxsJ093bmVyIGUKICAgbGUgcGFydGkgImJhbnMiICsgImJhbkFwcGVhbHMiIHBlciBiYW4gZSBjaGF0IGNvbCBBZG1pbikKICAgZSBwcmVtaSBkaSBudW92byAiUHViYmxpY2EiLgoKMykgQ2FyaWNhIGluZGV4Lmh0bWwgKGUgbGEgY2FydGVsbGEgYXNzZXRzKSBzdSBHaXRIdWIgUGFnZXMuCiAgIFJlZ2lzdHJhdGkgbmVsIGdpb2NvIGNvbiBub21lIHVuaWNvICsgZW1haWwgKyBwYXNzd29yZC4KICAgUGVyIGRpdmVudGFyZSBBZG1pbiBvbmxpbmU6IEZpcmVzdG9yZSAtPiBjb2xsZXppb25lCiAgICJwcm9maWxlcyIgLT4gaWwgdHVvIGRvY3VtZW50byAtPiBjYW1wbyBpc0FkbWluID0gdHJ1ZS4KCkNPTUUgRlVOWklPTkEKLS0tLS0tLS0tLS0tLQotIFJlZ2lzdHJhemlvbmU6IG5vbWUgdW5pY28gKyBlbWFpbCB1bmljYSArIHBhc3N3b3JkIChtaW4uIDYpLgogIFNlIG5vbWUgbyBlbWFpbCBzb25vIGdpYScgcHJlc2ksIGlsIGdpb2NvIGxvIGRpY2Ugc3ViaXRvLgogIEFsbGEgcHJpbWEgcmVnaXN0cmF6aW9uZSBvbmxpbmUgc3UgdW4gdGVsZWZvbm8sIGkgcHJvZ3Jlc3NpCiAgZGVsIHZlY2NoaW8gYWNjb3VudCBsb2NhbGUgdmVuZ29ubyBwb3J0YXRpIG9ubGluZS4KLSBBY2Nlc3NvOiBlbWFpbCArIHBhc3N3b3JkLCBzdSBxdWFsc2lhc2kgdGVsZWZvbm8uCi0gUHJvZ3Jlc3NpIChtb25ldGUsIGZyYW1tZW50aSwgZ2VtbWUsIHRyb2ZlaSwgY2FydGUsIG1henpvKQogIHNhbHZhdGkgb25saW5lIGluIEZpcmVzdG9yZTogY29sbGV6aW9uaSBwcm9maWxlcyArIHNhdmVzLgotIENsYXNzaWZpY2Egb25saW5lIGluIHRlbXBvIHJlYWxlIChjb2xsZXppb25lIHByb2ZpbGVzKS4KLSBSZWdhbGkgb25saW5lIChjb2xsZXppb25lIGdpZnRzKTogYXJyaXZhbm8gbmVsbCdhY2NvdW50CiAgZGVsbCdhbHRybyBnaW9jYXRvcmUgYW5jaGUgc3UgdW4gYWx0cm8gdGVsZWZvbm8uCi0gU2UgRmlyZWJhc2Ugbm9uIGUnIHJhZ2dpdW5naWJpbGUgKG5pZW50ZSBpbnRlcm5ldCksIGlsIGdpb2NvCiAgcmlwaWVnYSBzdWwgc2FsdmF0YWdnaW8gbG9jYWxlIHN1IHF1ZWwgdGVsZWZvbm8uCi0gTVVMVElQTEFZRVIgMSBWUyAxIENPTiBDT0RJQ0kgU1RBTlpBOiBuZWxsYSBob21lIHByZW1pCiAgIkdJT0NBIENPTiBVTiBBTUlDTyIuIFVubyBjcmVhIGxhIHN0YW56YSBlIHJpY2V2ZSB1biBjb2RpY2UKICBkaSA0IGxldHRlcmUsIGwnYWx0cm8gZW50cmEgY29uIHF1ZWwgY29kaWNlLiBOZWxsYSBsb2JieSBzaQogIHZlZG9ubyBpIG5vbWk6IHF1YW5kbyB0dXR0aSBlIGR1ZSBwcmVtb25vIFBST05UTywgbGEgYmF0dGFnbGlhCiAgcGFydGUgaW4gZGlyZXR0YSBzdSBkdWUgdGVsZWZvbmkgKGNvbGxlemlvbmUgInJvb21zIiwgY29uCiAgbW9zc2UgZSBzdGF0byBzaW5jcm9uaXp6YXRpOiB0cnVwcGUsIGNhcnRlLCB0b3JyaSBlIHRlbXBvKS4KICBDaGkgdmluY2UgcHJlbmRlICszMCB0cm9mZWksIGNoaSBwZXJkZSAtMTUuIEEgZmluZSBiYXR0YWdsaWEKICBjJ2UnIGxhIFJJVklOQ0lUQSBjb24gbG8gc3Rlc3NvIGNvZGljZS4gU2VydmUgYWNjb3VudCBvbmxpbmUKICBlIGludGVybmV0IHN1IHR1dHRpIGUgZHVlIGkgdGVsZWZvbmkuCi0gQ09ESUNJIFBST01PWklPTkFMSSAoY29sbGV6aW9uZSAicHJvbW9Db2RlcyIpOiBuZWwgTmVnb3ppbywKICBjYXRlZ29yaWEgIkNvZGljaSBQcm9tb3ppb25hbGkiLCB0dXR0aSBzY3Jpdm9ubyB1biBjb2RpY2UgZQogIHJpY2V2b25vIGxhIHJpY29tcGVuc2EgdW5hIHNvbGEgdm9sdGEgcGVyIGFjY291bnQuIExhIHBhcnRlCiAgZGkgZ2VzdGlvbmUgbGEgdmVkZSBTT0xPIGwnT3duZXIgQW5kcmUyOSAoQWRtaW4pOiBjcmVhIGkKICBjb2RpY2ksIGxpIGF0dGl2YS9kaXNhdHRpdmEsIHNjZWdsaWUgbGEgcmljb21wZW5zYSAobW9uZXRlLAogIGZyYW1tZW50aSwgZ2VtbWUsIGNhcnRhIG8gYm9tYmEpIGUgdmVkZSBsYSBsaXN0YSBjb21wbGV0YS4KICBMZSByZWdvbGUgcXVpIHNvdHRvIGZhbm5vIGNyZWFyZS9tb2RpZmljYXJlL2VsaW1pbmFyZS9lbGVuY2FyZQogIGkgY29kaWNpIHNvbG8gYWxsJ093bmVyIChwcm9maWxvIGNvbiBub21lIEFuZHJlMjkgbwogIGlzQWRtaW49dHJ1ZSk7IGdsaSBhbHRyaSBnaW9jYXRvcmkgcG9zc29ubyBzb2xvIGxlZ2dlcmUgaWwKICBzaW5nb2xvIGNvZGljZSBjaGUgc2NyaXZvbm8gZSBzZWduYXJlIGNoZSBsbyBoYW5ubyB1c2F0by4KICBTZW56YSBsZSBudW92ZSByZWdvbGUgcHViYmxpY2F0ZSwgaSBjb2RpY2kgZnVuemlvbmFubyBzb2xvCiAgaW4gbG9jYWxlIHN1bCB0ZWxlZm9ubyBkZWxsJ093bmVyLgotIEJBTiArIFJJQ0hJRURJIElMIFJJTVVPVk8gKyBDSEFUIENPTCBBRE1JTiAoY29sbGV6aW9uaSAiYmFucyIKICBlICJiYW5BcHBlYWxzIik6IGwnQWRtaW4gKEFuZHJlMjkpIGJhbm5hIGRhbCBzdW8gc2l0byBvIGRhbCBQYW5uZWxsbyBBZG1pbiBuZWwgZ2lvY28gc2NyaXZlbmRvCiAgYmFucy97dWlkfSBjb24geyB1aWQsIG5hbWUsIGVtYWlsLCByZWFzb24sIHBlcm1hbmVudCAodHJ1ZS9mYWxzZSksCiAgZHVyYXRpb25EYXlzICgzMCBvcHB1cmUgbnVsbCBzZSBwZXJtYW5lbnRlKSwgYWN0aXZlOnRydWUsCiAgY3JlYXRlZEF0TXMsIGV4cGlyZXNBdE1zIChudWxsIHNlIHBlcm1hbmVudGUsIGFsdHJpbWVudGkKICBjcmVhdGVkQXRNcyArIDMwIGdpb3JuaSksIGJhbm5lZEJ5LCBiYW5uZWRCeVVpZCB9LgogIE5lbCBnaW9jbywgYWxsJ2FjY2Vzc28gb25saW5lIGUgYW5jaGUgbWVudHJlIGlsIGdpb2NhdG9yZSBlJwogIGRlbnRybywgaWwgYmFuIHZpZW5lIGNvbnRyb2xsYXRvOiBlc2NlIGxhIHNjaGVybWF0YSBCQU4gY29uCiAgcmFnaW9uZSwgcGVybWFuZW50ZSBvIHNjYWRlbnphLCBlIHNvdHRvIGlsIHB1bHNhbnRlIHZlcmRlCiAgIlJJQ0hJRURJIElMIFJJTVVPVk8iLiBQcmVtZW5kb2xvIHNpIGNyZWEgYmFuQXBwZWFscy97dWlkfQogIChzdGF0dXMgIm9wZW4iKSBlIHBhcnRlIGxhIGNvbnZlcnNhemlvbmUgaW4KICBiYW5BcHBlYWxzL3t1aWR9L21lc3NhZ2VzOiBpbCBnaW9jYXRvcmUgc2NyaXZlIGRhbCBnaW9jbwogIChzZW5kZXJSb2xlICJwbGF5ZXIiKSwgbCdBZG1pbiByaXNwb25kZSBkYWwgc2l0byBvIGRhbCBQYW5uZWxsbyBBZG1pbgogIChzZW5kZXJSb2xlICJhZG1pbiIsIHNlbmRlclVpZCA9IHN1byB1aWQsIHRleHQsIHRzTXMpLgogIFBlciB0b2dsaWVyZSBpbCBiYW46IGJhbnMve3VpZH0gYWN0aXZlOmZhbHNlIChvcHB1cmUgY2FuY2VsbGEKICBpbCBkb2N1bWVudG8pIGUsIHNlIHZ1b2ksIGJhbkFwcGVhbHMve3VpZH0gc3RhdHVzICJhY2NlcHRlZCIuCiAgUGVyIGNoaXVkZXJlL3JpZml1dGFyZSBsYSBjb252ZXJzYXppb25lOiBzdGF0dXMgImNsb3NlZCIKICBvcHB1cmUgInJlamVjdGVkIi4gSWwgYmFuIGRpIDMwIGdpb3JuaSBzY2FkZSBkYSBzb2xvIGFsbGEKICBkYXRhIGV4cGlyZXNBdE1zLiBMJ0FkbWluIEFuZHJlMjkgbm9uIHB1bycgZXNzZXJlIGJhbm5hdG8uCiAgU2VuemEgbGUgbnVvdmUgcmVnb2xlIHB1YmJsaWNhdGUsIGlsIGNvbnRyb2xsbyBiYW4gbmVsIGdpb2NvCiAgc2kgc2FsdGEgZSBsYSBjaGF0IGFwcGVhbCBub24gc2kgYXByZS4KClJFR09MRSBGSVJFU1RPUkUgREEgUFVCQkxJQ0FSRQotLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0KcnVsZXNfdmVyc2lvbiA9ICcyJzsKc2VydmljZSBjbG91ZC5maXJlc3RvcmUgewogIG1hdGNoIC9kYXRhYmFzZXMve2RhdGFiYXNlfS9kb2N1bWVudHMgewogICAgZnVuY3Rpb24gc2lnbmVkSW4oKSB7IHJldHVybiByZXF1ZXN0LmF1dGggIT0gbnVsbDsgfQogICAgZnVuY3Rpb24gaXNPd25lcih1aWQpIHsgcmV0dXJuIHNpZ25lZEluKCkgJiYgcmVxdWVzdC5hdXRoLnVpZCA9PSB1aWQ7IH0KICAgIGZ1bmN0aW9uIGlzUHJvbW9Pd25lcigpIHsKICAgICAgcmV0dXJuIHNpZ25lZEluKCkKICAgICAgICAmJiBleGlzdHMoL2RhdGFiYXNlcy8kKGRhdGFiYXNlKS9kb2N1bWVudHMvcHJvZmlsZXMvJChyZXF1ZXN0LmF1dGgudWlkKSkKICAgICAgICAmJiAoZ2V0KC9kYXRhYmFzZXMvJChkYXRhYmFzZSkvZG9jdW1lbnRzL3Byb2ZpbGVzLyQocmVxdWVzdC5hdXRoLnVpZCkpLmRhdGEubmFtZSA9PSAnQW5kcmUyOScKICAgICAgICAgICAgfHwgZ2V0KC9kYXRhYmFzZXMvJChkYXRhYmFzZSkvZG9jdW1lbnRzL3Byb2ZpbGVzLyQocmVxdWVzdC5hdXRoLnVpZCkpLmRhdGEuaXNBZG1pbiA9PSB0cnVlKTsKICAgIH0KICAgIC8vIEFkbWluIGRlbCBnaW9jbyAoc2l0byBBZG1pbik6IEFuZHJlMjkgb3BwdXJlIGlzQWRtaW49dHJ1ZS4KICAgIGZ1bmN0aW9uIGlzR2FtZUFkbWluKCkgeyByZXR1cm4gaXNQcm9tb093bmVyKCk7IH0KICAgIG1hdGNoIC91c2VybmFtZXMve25hbWVLZXl9IHsKICAgICAgYWxsb3cgcmVhZDogaWYgdHJ1ZTsKICAgICAgYWxsb3cgY3JlYXRlOiBpZiBzaWduZWRJbigpCiAgICAgICAgJiYgcmVxdWVzdC5yZXNvdXJjZS5kYXRhLnVpZCA9PSByZXF1ZXN0LmF1dGgudWlkCiAgICAgICAgJiYgcmVxdWVzdC5yZXNvdXJjZS5kYXRhLm5hbWVLZXkgPT0gbmFtZUtleTsKICAgICAgYWxsb3cgdXBkYXRlLCBkZWxldGU6IGlmIGZhbHNlOwogICAgfQogICAgbWF0Y2ggL3Byb2ZpbGVzL3t1aWR9IHsKICAgICAgYWxsb3cgcmVhZDogaWYgc2lnbmVkSW4oKTsKICAgICAgYWxsb3cgY3JlYXRlOiBpZiBpc093bmVyKHVpZCkgJiYgcmVxdWVzdC5yZXNvdXJjZS5kYXRhLmlzQWRtaW4gPT0gZmFsc2U7CiAgICAgIGFsbG93IHVwZGF0ZTogaWYgaXNPd25lcih1aWQpCiAgICAgICAgJiYgcmVxdWVzdC5yZXNvdXJjZS5kYXRhLmlzQWRtaW4gPT0gcmVzb3VyY2UuZGF0YS5pc0FkbWluOwogICAgICBhbGxvdyBkZWxldGU6IGlmIGZhbHNlOwogICAgfQogICAgbWF0Y2ggL3NhdmVzL3t1aWR9IHsKICAgICAgYWxsb3cgcmVhZCwgd3JpdGU6IGlmIGlzT3duZXIodWlkKTsKICAgIH0KICAgIG1hdGNoIC9naWZ0cy97Z2lmdElkfSB7CiAgICAgIGFsbG93IHJlYWQ6IGlmIHNpZ25lZEluKCkKICAgICAgICAmJiAocmVzb3VyY2UuZGF0YS5mcm9tVWlkID09IHJlcXVlc3QuYXV0aC51aWQKICAgICAgICAgICAgIHx8IHJlc291cmNlLmRhdGEudG9VaWQgPT0gcmVxdWVzdC5hdXRoLnVpZCk7CiAgICAgIGFsbG93IGNyZWF0ZTogaWYgc2lnbmVkSW4oKQogICAgICAgICYmIHJlcXVlc3QucmVzb3VyY2UuZGF0YS5mcm9tVWlkID09IHJlcXVlc3QuYXV0aC51aWQKICAgICAgICAmJiByZXF1ZXN0LnJlc291cmNlLmRhdGEudG9VaWQgIT0gcmVxdWVzdC5hdXRoLnVpZAogICAgICAgICYmIHJlcXVlc3QucmVzb3VyY2UuZGF0YS5jbGFpbWVkID09IGZhbHNlOwogICAgICBhbGxvdyB1cGRhdGU6IGlmIHNpZ25lZEluKCkKICAgICAgICAmJiByZXNvdXJjZS5kYXRhLnRvVWlkID09IHJlcXVlc3QuYXV0aC51aWQKICAgICAgICAmJiByZXF1ZXN0LnJlc291cmNlLmRhdGEuZGlmZihyZXNvdXJjZS5kYXRhKQogICAgICAgICAgICAgLmFmZmVjdGVkS2V5cygpLmhhc09ubHkoWydjbGFpbWVkJywnY2xhaW1lZEF0Jywnc2VlbiddKTsKICAgICAgYWxsb3cgZGVsZXRlOiBpZiBmYWxzZTsKICAgIH0KICAgIG1hdGNoIC9yb29tcy97cm9vbUlkfSB7CiAgICAgIGFsbG93IHJlYWQ6IGlmIHNpZ25lZEluKCk7CiAgICAgIGFsbG93IGNyZWF0ZTogaWYgc2lnbmVkSW4oKQogICAgICAgICYmIHJlcXVlc3QucmVzb3VyY2UuZGF0YS5ob3N0VWlkID09IHJlcXVlc3QuYXV0aC51aWQKICAgICAgICAmJiByZXF1ZXN0LnJlc291cmNlLmRhdGEuc3RhdHVzID09ICdsb2JieSc7CiAgICAgIGFsbG93IHVwZGF0ZTogaWYgc2lnbmVkSW4oKQogICAgICAgICYmIChyZXNvdXJjZS5kYXRhLmhvc3RVaWQgPT0gcmVxdWVzdC5hdXRoLnVpZAogICAgICAgICAgICAgfHwgcmVzb3VyY2UuZGF0YS5ndWVzdFVpZCA9PSByZXF1ZXN0LmF1dGgudWlkCiAgICAgICAgICAgICB8fCAocmVzb3VyY2UuZGF0YS5zdGF0dXMgPT0gJ2xvYmJ5JwogICAgICAgICAgICAgICAgICYmIHJlc291cmNlLmRhdGEuZ3Vlc3RVaWQgPT0gbnVsbAogICAgICAgICAgICAgICAgICYmIHJlcXVlc3QucmVzb3VyY2UuZGF0YS5ndWVzdFVpZCA9PSByZXF1ZXN0LmF1dGgudWlkKSk7CiAgICAgIGFsbG93IGRlbGV0ZTogaWYgZmFsc2U7CiAgICAgIG1hdGNoIC9tb3Zlcy97bW92ZUlkfSB7CiAgICAgICAgYWxsb3cgcmVhZDogaWYgc2lnbmVkSW4oKTsKICAgICAgICBhbGxvdyBjcmVhdGU6IGlmIHNpZ25lZEluKCkKICAgICAgICAgICYmIHJlcXVlc3QucmVzb3VyY2UuZGF0YS51aWQgPT0gcmVxdWVzdC5hdXRoLnVpZDsKICAgICAgICBhbGxvdyB1cGRhdGUsIGRlbGV0ZTogaWYgZmFsc2U7CiAgICAgIH0KICAgICAgbWF0Y2ggL3N0YXRlL3tzdGF0ZUlkfSB7CiAgICAgICAgYWxsb3cgcmVhZDogaWYgc2lnbmVkSW4oKTsKICAgICAgICBhbGxvdyB3cml0ZTogaWYgc2lnbmVkSW4oKQogICAgICAgICAgJiYgZ2V0KC9kYXRhYmFzZXMvJChkYXRhYmFzZSkvZG9jdW1lbnRzL3Jvb21zLyQocm9vbUlkKSkKICAgICAgICAgICAgICAgLmRhdGEuaG9zdFVpZCA9PSByZXF1ZXN0LmF1dGgudWlkOwogICAgICB9CiAgICB9CiAgICBtYXRjaCAvcHJvbW9Db2Rlcy97Y29kZX0gewogICAgICAvLyBJIGdpb2NhdG9yaSBsZWdnb25vIHNvbG8gaWwgc2luZ29sbyBjb2RpY2UgY2hlIHNjcml2b25vOwogICAgICAvLyBsYSBsaXN0YSBjb21wbGV0YSBsYSB2ZWRlIHNvbG8gbCdPd25lci4KICAgICAgYWxsb3cgZ2V0OiBpZiBzaWduZWRJbigpOwogICAgICBhbGxvdyBsaXN0OiBpZiBpc1Byb21vT3duZXIoKTsKICAgICAgYWxsb3cgY3JlYXRlLCBkZWxldGU6IGlmIGlzUHJvbW9Pd25lcigpOwogICAgICBhbGxvdyB1cGRhdGU6IGlmIGlzUHJvbW9Pd25lcigpCiAgICAgICAgfHwgKHNpZ25lZEluKCkKICAgICAgICAgICAgJiYgcmVxdWVzdC5yZXNvdXJjZS5kYXRhLmRpZmYocmVzb3VyY2UuZGF0YSkKICAgICAgICAgICAgICAgICAuYWZmZWN0ZWRLZXlzKCkuaGFzT25seShbJ3JlZGVlbWVkQ291bnQnXSkKICAgICAgICAgICAgJiYgcmVxdWVzdC5yZXNvdXJjZS5kYXRhLnJlZGVlbWVkQ291bnQKICAgICAgICAgICAgICAgICA9PSByZXNvdXJjZS5kYXRhLnJlZGVlbWVkQ291bnQgKyAxKTsKICAgIH0KICAgIG1hdGNoIC9iYW5zL3t1aWR9IHsKICAgICAgLy8gSWwgZ2lvY2F0b3JlIGxlZ2dlIHNvbG8gaWwgcHJvcHJpbyBiYW4gKHNjaGVybWF0YSBCQU4pOwogICAgICAvLyBsJ0FkbWluIGRhbCBzdW8gc2l0byBlbGVuY2EsIGNyZWEsIG1vZGlmaWNhIGUgcmltdW92ZSBpIGJhbi4KICAgICAgYWxsb3cgZ2V0OiBpZiBpc0dhbWVBZG1pbigpIHx8IGlzT3duZXIodWlkKTsKICAgICAgYWxsb3cgbGlzdDogaWYgaXNHYW1lQWRtaW4oKTsKICAgICAgYWxsb3cgY3JlYXRlLCB1cGRhdGUsIGRlbGV0ZTogaWYgaXNHYW1lQWRtaW4oKTsKICAgIH0KICAgIG1hdGNoIC9iYW5BcHBlYWxzL3t1aWR9IHsKICAgICAgLy8gQ29udmVyc2F6aW9uZSAiUmljaGllZGkgaWwgcmltdW92byI6IGlsIGdpb2NhdG9yZSBjcmVhIGUKICAgICAgLy8gYWdnaW9ybmEgc29sbyBsYSBwcm9wcmlhIChzdGF0dXMgc2VtcHJlICdvcGVuJyBwZXIgbHVpKSwKICAgICAgLy8gbCdBZG1pbiBsZSBlbGVuY2EgdHV0dGUgZSBwdW8nIGFjY2V0dGFyZS9jaGl1ZGVyZS4KICAgICAgYWxsb3cgZ2V0OiBpZiBpc0dhbWVBZG1pbigpIHx8IGlzT3duZXIodWlkKTsKICAgICAgYWxsb3cgbGlzdDogaWYgaXNHYW1lQWRtaW4oKTsKICAgICAgYWxsb3cgY3JlYXRlOiBpZiBpc0dhbWVBZG1pbigpCiAgICAgICAgfHwgKGlzT3duZXIodWlkKQogICAgICAgICAgICAmJiByZXF1ZXN0LnJlc291cmNlLmRhdGEudWlkID09IHVpZAogICAgICAgICAgICAmJiByZXF1ZXN0LnJlc291cmNlLmRhdGEuc3RhdHVzID09ICdvcGVuJyk7CiAgICAgIGFsbG93IHVwZGF0ZTogaWYgaXNHYW1lQWRtaW4oKQogICAgICAgIHx8IChpc093bmVyKHVpZCkKICAgICAgICAgICAgJiYgcmVxdWVzdC5yZXNvdXJjZS5kYXRhLnVpZCA9PSB1aWQKICAgICAgICAgICAgJiYgcmVxdWVzdC5yZXNvdXJjZS5kYXRhLnN0YXR1cyA9PSAnb3BlbicpOwogICAgICBhbGxvdyBkZWxldGU6IGlmIGlzR2FtZUFkbWluKCk7CiAgICAgIG1hdGNoIC9tZXNzYWdlcy97bWVzc2FnZUlkfSB7CiAgICAgICAgLy8gR2lvY2F0b3JlIGRhbCBnaW9jbyAoc2VuZGVyUm9sZSAncGxheWVyJykgZSBBZG1pbiBkYWwKICAgICAgICAvLyBzaXRvIChzZW5kZXJSb2xlICdhZG1pbicpIHNpIHNjcml2b25vIGluIGRpcmV0dGEuCiAgICAgICAgYWxsb3cgcmVhZDogaWYgaXNHYW1lQWRtaW4oKSB8fCBpc093bmVyKHVpZCk7CiAgICAgICAgYWxsb3cgY3JlYXRlOiBpZiAoaXNPd25lcih1aWQpCiAgICAgICAgICAgICAgJiYgcmVxdWVzdC5yZXNvdXJjZS5kYXRhLnNlbmRlclVpZCA9PSByZXF1ZXN0LmF1dGgudWlkCiAgICAgICAgICAgICAgJiYgcmVxdWVzdC5yZXNvdXJjZS5kYXRhLnNlbmRlclJvbGUgPT0gJ3BsYXllcicpCiAgICAgICAgICAgIHx8IChpc0dhbWVBZG1pbigpCiAgICAgICAgICAgICAgJiYgcmVxdWVzdC5yZXNvdXJjZS5kYXRhLnNlbmRlclVpZCA9PSByZXF1ZXN0LmF1dGgudWlkCiAgICAgICAgICAgICAgJiYgcmVxdWVzdC5yZXNvdXJjZS5kYXRhLnNlbmRlclJvbGUgPT0gJ2FkbWluJyk7CiAgICAgICAgYWxsb3cgdXBkYXRlLCBkZWxldGU6IGlmIGlzR2FtZUFkbWluKCk7CiAgICAgIH0KICAgIH0KICB9Cn0K).
    ❌ NON incollare mai chiavi private / service account.
    ============================================================ */
 window.PIXELATED_WAR_FIREBASE_CONFIG = {
@@ -1715,6 +1904,18 @@ var MP = { active:false, role:null, code:null, phase:"idle", room:null, matchId:
   warnedStale:false };
 function infPowerOn(){ return !!(state.infPower && !MP.active); }
 
+/* 🚫 Stato BAN (Firebase: collezioni "bans" e "banAppeals").
+   Dichiarato QUI in alto perche' login e render lo leggono subito.
+   Il ban vale per l'account ONLINE: l'Admin lo mette dal suo sito
+   in bans/{uid}; qui all'accesso (e anche mentre giochi) il gioco
+   lo controlla e mostra la schermata BAN con "Richiedi il rimuovo"
+   e la chat appeal banAppeals/{uid}/messages col Admin. */
+var BAN = { active:false, removed:false, checking:null, uid:null, name:"", email:"", ban:null,
+  save:null, appealStatus:"", appealLoaded:false, sending:false, timer:null,
+  unsubBan:null, unsubAppeal:null, unsubMsgs:null };
+var ADMBAN = { permanent:false, days:30, arm:null, armTimer:null, sending:false,
+  appealUid:null, appealName:"", unsubMsgs:null, bans:[], appeals:[] };
+
 /* ================= ACCOUNT LOCALE (su questo telefono) ================= */
 var ACCOUNTS_KEY = "pixelatedWar_accounts_v1";
 var SESSION_KEY = "pixelatedWar_session_v1";
@@ -2108,6 +2309,7 @@ function pauseMusic(){
 function maybeStartMusic(){
   if(!music.on || !userInteracted) return;
   if($("ovAuth").classList.contains("on")) return;      /* schermata Accedi */
+  if($("ovBan") && $("ovBan").classList.contains("on")) return; /* schermata BAN 🚫 */
   if($("app").classList.contains("hidden")) return;    /* in battaglia */
   if(!$("scr-battle").classList.contains("on")) return; /* solo nella home */
   /* anche se risulta già "in play": se il telefono ha bloccato l'audio
@@ -5210,9 +5412,8 @@ function submitAuthOnline(){
           authError("🤔 Account senza nome di gioco: premi Registrati con un nome nuovo, oppure controlla Firestore.");
           ONLINE.auth.signOut(); sfx("error"); return;
         }
-        enterAccount(acc.uid, acc.name, acc.isAdmin, acc.save,
-          "👋 Bentornato <b>" + escHtml(acc.name) + "</b>! Progressi online caricati ☁️",
-          { online:true, email:acc.email });
+        maybeEnterOrBan(acc,
+          "👋 Bentornato <b>" + escHtml(acc.name) + "</b>! Progressi online caricati ☁️");
       })
       .catch(function(e){ done(); authError(firebaseErrorText(e)); sfx("error"); });
     return;
@@ -5256,11 +5457,10 @@ function submitAuthOnline(){
         });
       }).then(function(){
         done();
-        enterAccount(uid, name, isAndre29(name), save,
+        maybeEnterOrBan({ uid:uid, name:name, isAdmin:isAndre29(name), save:save, email:email },
           "🎉 Account online creato! Ciao <b>" + escHtml(name)
           + "</b>, i tuoi progressi si salvano online su tutti i telefoni ☁️"
-          + (migrated ? "<br>💾 Ho portato online anche i progressi che avevi su questo telefono!" : ""),
-          { online:true, email:email });
+          + (migrated ? "<br>💾 Ho portato online anche i progressi che avevi su questo telefono!" : ""));
       }).catch(function(e){
         return cred.user.delete().catch(function(){}).then(function(){ throw e; });
       });
@@ -5292,12 +5492,13 @@ function initOnlineAuth(){
       }
       if(ONLINE.authBusy) return;
       if(currentUser && currentUser.key === user.uid) return;
+      if(BAN.active && BAN.uid === user.uid) return; /* 🚫 sei sulla schermata BAN: resta lì */
+      if(BAN.checking === user.uid) return; /* controllo ban gia' in corso */
       loadOnlineAccount(user).then(function(acc){
         first = false;
         if(!acc){ authError(""); return; }
-        enterAccount(acc.uid, acc.name, acc.isAdmin, acc.save,
-          "☁️ Bentornato <b>" + escHtml(acc.name) + "</b>! Progressi online caricati 🎉",
-          { online:true, email:acc.email });
+        maybeEnterOrBan(acc,
+          "☁️ Bentornato <b>" + escHtml(acc.name) + "</b>! Progressi online caricati 🎉");
       }).catch(function(e){
         first = false;
         authError(firebaseErrorText(e));
@@ -5386,6 +5587,7 @@ function enterAccount(key, name, isAdmin, save, welcome, opts){
   var gm = $("giftMsg"); if(gm){ gm.className = "gift-msg"; gm.innerHTML = ""; }
   renderChests(); renderAll(); showScreen("battle");
   if(currentUser.online) startOnlineListeners();
+  if(currentUser.online && typeof startBanWatcher === "function") startBanWatcher(); /* 🚫 se l'Admin ti banna mentre giochi, esce la schermata BAN */
   maybeStartMusic(); /* 🎄 entrato nella home: Jingle Bells parte (il tocco su ENTRA conta) */
   sfx("unlock");
   toast(welcome);
@@ -5447,6 +5649,9 @@ $("btnEye").addEventListener("click", function(){
 });
 $("btnLogout").addEventListener("click", function(){
   pauseMusic();
+  if(typeof stopBanListeners === "function") stopBanListeners();
+  BAN.active = false; BAN.uid = null; BAN.ban = null;
+  if($("ovBan")) $("ovBan").classList.remove("on");
   if(MP.active) mpLeaveRoom();
   saveGame();
   if(currentUser && currentUser.online && ONLINE.auth){
@@ -5542,6 +5747,938 @@ $("admAllPower").addEventListener("click", function(){
   state.deck = ORDER.slice().sort(function(a,b){ return CARDS[b].power - CARDS[a].power; }).slice(0,8);
   sfx("unlock"); refreshAdminToggles(); renderAll();
   toast("👑 <b>TUTTO INFINITO!</b> Monete 🪙∞, frammenti 💠∞, gemme 💎∞, Potenza ⚡∞ in battaglia, tutte le carte e le <b>35 bombe</b> ☢️ sbloccate, mazzo più forte e <b>Nucleare Assoluta 👑</b> equipaggiata! 💪");
+});
+
+/* ============================================================
+   🚫 BAN + 🙏 RICHIEDI IL RIMUOVO + 💬 CHAT COL ADMIN
+   ------------------------------------------------------------
+   Come funziona (tutto online su Firebase, stesso progetto):
+   - L'Admin (Andre29) banna dal SUO SITO: scrive in Firestore
+     bans/{uid} = { uid, name, email, reason, permanent,
+     durationDays (30 o null), active:true, createdAtMs,
+     expiresAtMs (null se permanente), bannedBy, bannedByUid }.
+   - Qui nel gioco: all'accesso online (login, registrazione e
+     rientro automatico) PRIMA di entrare si legge bans/{uid}.
+     Se il ban e' attivo e non scaduto NON si entra: esce la
+     schermata BAN con ragione, permanente o scadenza a 30
+     giorni. L'Admin Andre29 non puo' essere bannato.
+   - Anche mentre giochi c'e' un ascoltatore in diretta su
+     bans/{uid}: se l'Admin ti banna in quel momento, la
+     schermata BAN esce subito (e se te lo toglie, rientri).
+   - Sotto c'e' il pulsante verde "🙏 RICHIEDI IL RIMUOVO":
+     crea/apre banAppeals/{uid} e parte la conversazione in
+     banAppeals/{uid}/messages: il giocatore chatta da qui,
+     l'Admin risponde dal sito (senderRole "admin").
+   - Se il ban scade (30 giorni) o l'Admin lo rimuove
+     (active:false o documento cancellato), esce
+     "🎉 BAN RIMOSSO" col pulsante per rientrare in gioco.
+   - Se le regole Firestore per bans/banAppeals non sono ancora
+     pubblicate, il controllo si salta (il gioco non si blocca
+     per tutti) e la chat mostra l'errore: le regole da
+     pubblicare sono in assets/istruzioni-firebase.txt.
+   ============================================================ */
+function banTsMs(v){
+  if(!v) return 0;
+  if(typeof v === "number") return v;
+  if(typeof v.toMillis === "function"){ try{ return v.toMillis(); }catch(e){ return 0; } }
+  if(typeof v.seconds === "number") return v.seconds * 1000;
+  var t = Date.parse(v);
+  return isNaN(t) ? 0 : t;
+}
+/* Durata vera del ban in giorni, come l'ha scelta l'Admin.
+   Il sito Admin puo' salvarla come days o durationDays (anche
+   come testo "7" o "7 giorni"): leggiamo tutti i nomi possibili.
+   BUG sistemato il 20/12/2026: prima si leggeva SOLO durationDays
+   e se mancava usciva "30 giorni" anche con ban da 7 giorni. */
+function banSavedDays(raw){
+  if(!raw || typeof raw !== "object") return 0;
+  var fields = [raw.days, raw.durationDays, raw.banDays, raw.lengthDays,
+    raw.giorni, raw.durataGiorni, raw.duration];
+  for(var i = 0; i < fields.length; i++){
+    var v = fields[i];
+    if(v === null || v === undefined || v === "") continue;
+    var n = Math.floor(Number(String(v).replace(/[^0-9.]/g, "")));
+    if(n > 0) return n;
+  }
+  return 0;
+}
+function banDaysText(days){
+  days = Math.floor(Number(days)) || 0;
+  if(days === 1) return "1 giorno";
+  if(days > 1) return days + " giorni";
+  return "fino alla scadenza";
+}
+function normalizeBan(raw){
+  if(!raw || typeof raw !== "object") return null;
+  var permanent = raw.permanent === true || raw.permanentBan === true
+    || raw.type === "permanent" || raw.duration === "permanent"
+    || raw.duration === "permanente" || raw.days === "permanent"
+    || raw.durationDays === null && raw.permanent === true;
+  var createdAtMs = banTsMs(raw.createdAtMs) || banTsMs(raw.createdAt) || banTsMs(raw.bannedAtMs) || banTsMs(raw.bannedAt)
+    || banTsMs(raw.banCreatedAtMs);
+  var expiresAtMs = banTsMs(raw.expiresAtMs) || banTsMs(raw.expiresAt)
+    || banTsMs(raw.endAtMs) || banTsMs(raw.untilMs) || banTsMs(raw.expiryMs)
+    || banTsMs(raw.banExpiresAtMs);
+  var durationDays = banSavedDays(raw);
+  /* Ban gia' creati: se inizio e scadenza ci sono, la durata vera
+     e' scadenza - inizio (es. 20 -> 27 dicembre = 7 giorni), anche
+     se il campo salvato diceva 30 per sbaglio. */
+  if(!permanent && createdAtMs && expiresAtMs && expiresAtMs > createdAtMs){
+    var derivedDays = Math.round((expiresAtMs - createdAtMs) / 86400000);
+    if(derivedDays >= 1) durationDays = derivedDays;
+  }
+  if(!permanent && !durationDays && !expiresAtMs) durationDays = 30;
+  if(!permanent && !expiresAtMs && createdAtMs)
+    expiresAtMs = createdAtMs + durationDays * 86400000;
+  var status = String(raw.status || "").toLowerCase();
+  var active = raw.active !== false && raw.banned !== false
+    && ["removed","inactive","expired","lifted","unbanned","off"].indexOf(status) < 0;
+  return {
+    reason: String(raw.reason || raw.motivo || raw.message || "").trim(),
+    permanent: permanent,
+    durationDays: permanent ? 0 : durationDays,
+    createdAtMs: createdAtMs,
+    expiresAtMs: permanent ? 0 : expiresAtMs,
+    active: active,
+    bannedBy: String(raw.bannedBy || raw.byName || raw.adminName || "")
+  };
+}
+function isBanActive(ban){
+  return !!(ban && ban.active
+    && (ban.permanent || !ban.expiresAtMs || ban.expiresAtMs > Date.now()));
+}
+function fetchBan(uid){
+  if(!ONLINE.db || !uid) return Promise.resolve(null);
+  return ONLINE.db.collection("bans").doc(uid).get()
+    .then(function(snap){ return snap.exists ? normalizeBan(snap.data()) : null; })
+    .catch(function(e){
+      /* Regole bans non ancora pubblicate: non bloccare tutto il gioco. */
+      console.warn("Controllo ban non riuscito (regole Firestore bans?)", e);
+      return null;
+    });
+}
+/* Porta d'ingresso online: prima il controllo ban, poi il gioco. */
+function maybeEnterOrBan(acc, welcome){
+  if(!acc) return Promise.resolve();
+  if(BAN.checking === acc.uid) return Promise.resolve(); /* gia' in controllo */
+  if(BAN.active && BAN.uid === acc.uid) return Promise.resolve();
+  if(resolveAdmin(acc.name, acc.isAdmin) || !ONLINE.db){
+    enterAccount(acc.uid, acc.name, acc.isAdmin, acc.save, welcome,
+      { online:true, email:acc.email || "" });
+    return Promise.resolve();
+  }
+  BAN.checking = acc.uid;
+  return fetchBan(acc.uid).then(function(ban){
+    if(isBanActive(ban)) showBanScreen(acc, ban);
+    else enterAccount(acc.uid, acc.name, acc.isAdmin, acc.save, welcome,
+      { online:true, email:acc.email || "" });
+    BAN.checking = null;
+  });
+}
+function banFmtDate(ms){
+  if(!ms) return "—";
+  try{
+    return new Date(ms).toLocaleDateString("it-IT",
+      { day:"numeric", month:"long", year:"numeric" })
+      + " alle " + new Date(ms).toLocaleTimeString("it-IT",
+      { hour:"2-digit", minute:"2-digit" });
+  }catch(e){ return new Date(ms).toLocaleString("it-IT"); }
+}
+function renderBanInfo(){
+  var ban = BAN.ban || {};
+  $("banWho").textContent = BAN.removed
+    ? "🎉 " + BAN.name + ", puoi tornare a giocare!"
+    : "👤 Account: " + BAN.name;
+  $("banReason").textContent = ban.reason || "Nessuna ragione scritta dall'Admin.";
+  var dur = $("banDuration"), exp = $("banExpiry"), cd = $("banCountdown");
+  if(ban.permanent){
+    dur.textContent = "♾️ PERMANENTE";
+    dur.className = "val perm";
+    exp.textContent = "♾️ Mai (per sempre)";
+    cd.style.display = "";
+    cd.innerHTML = "♾️ Questo ban è <b>permanente</b>: non scade da solo. "
+      + "Premi <b>🙏 RICHIEDI IL RIMUOVO</b> e parla col Admin! 💬";
+  } else {
+    dur.textContent = "📅 " + banDaysText(ban.durationDays);
+    dur.className = "val";
+    exp.textContent = ban.expiresAtMs ? banFmtDate(ban.expiresAtMs) : "Tra " + banDaysText(ban.durationDays);
+    cd.style.display = "";
+    if(ban.expiresAtMs){
+      var left = ban.expiresAtMs - Date.now();
+      if(left <= 0){
+        cd.innerHTML = "⏰ Il tempo è finito: il ban è <b>scaduto</b>! 🎉";
+      } else {
+        var days = Math.floor(left / 86400000);
+        var hours = Math.floor((left % 86400000) / 3600000);
+        var mins = Math.floor((left % 3600000) / 60000);
+        cd.innerHTML = "⏳ Ti mancano ancora <b>"
+          + (days > 0 ? days + (days === 1 ? " giorno" : " giorni") + " e " : "")
+          + hours + " ore" + (days > 0 ? "" : " e " + mins + " minuti")
+          + "</b>, poi il ban scade da solo. Oppure premi <b>🙏 RICHIEDI IL RIMUOVO</b>! 💬";
+      }
+    } else {
+      cd.innerHTML = "📅 Ban di <b>" + banDaysText(ban.durationDays) + "</b>: poi scade da solo. "
+        + "Oppure premi <b>🙏 RICHIEDI IL RIMUOVO</b> e parla col Admin! 💬";
+    }
+  }
+  if(ban.createdAtMs && !BAN.removed)
+    $("banWho").textContent += " · bannato il " + banFmtDate(ban.createdAtMs);
+}
+function stopBanListeners(){
+  ["unsubBan","unsubAppeal","unsubMsgs"].forEach(function(k){
+    if(BAN[k]){ try{ BAN[k](); }catch(e){} BAN[k] = null; }
+  });
+  if(BAN.timer){ clearInterval(BAN.timer); BAN.timer = null; }
+}
+function showBanScreen(acc, ban){
+  BAN.active = true; BAN.removed = false;
+  BAN.uid = acc.uid; BAN.name = acc.name || "Giocatore";
+  BAN.email = acc.email || ""; BAN.ban = ban; BAN.save = acc.save || null;
+  BAN.appealStatus = ""; BAN.appealLoaded = false;
+  pauseMusic();
+  ["ovAuth","ovAdmin","ovMultiplayer","ovStart","ovPause","ovEnd"].forEach(function(id){
+    if($(id)) $(id).classList.remove("on");
+  });
+  $("battle").classList.remove("on");
+  $("app").classList.remove("hidden");
+  var sheet = $("banSheet");
+  sheet.classList.remove("removed");
+  $("banBigIco").textContent = "🚫";
+  $("banTitle").innerHTML = "SEI STATO<br>BANNATO!";
+  $("btnBanAppeal").disabled = false;
+  $("btnBanAppeal").textContent = "🙏 RICHIEDI IL RIMUOVO";
+  $("banChat").classList.remove("on");
+  $("banMsgs").innerHTML = "";
+  $("banInput").value = "";
+  renderBanInfo();
+  $("ovBan").classList.add("on");
+  $("ovBan").scrollTop = 0;
+  sfx("error");
+  startBanDocListener();
+  /* Se hai gia' una conversazione aperta, riaprila subito. */
+  checkExistingAppeal();
+  /* Conto alla rovescia + scadenza automatica dei 30 giorni. */
+  if(BAN.timer) clearInterval(BAN.timer);
+  BAN.timer = setInterval(function(){
+    if(!BAN.active || BAN.removed) return;
+    if(BAN.ban && !BAN.ban.permanent && BAN.ban.expiresAtMs
+       && BAN.ban.expiresAtMs <= Date.now()){ onBanRemoved("scaduto"); return; }
+    renderBanInfo();
+  }, 30000);
+}
+/* Ascolta bans/{uid} mentre sei sulla schermata BAN:
+   se l'Admin toglie il ban (o cambia ragione/scadenza) lo vedi subito. */
+function startBanDocListener(){
+  if(!ONLINE.db || !BAN.uid) return;
+  if(BAN.unsubBan){ try{ BAN.unsubBan(); }catch(e){} BAN.unsubBan = null; }
+  BAN.unsubBan = ONLINE.db.collection("bans").doc(BAN.uid).onSnapshot(function(snap){
+    if(!BAN.active || BAN.removed) return;
+    var ban = snap.exists ? normalizeBan(snap.data()) : null;
+    if(!isBanActive(ban)){ onBanRemoved("rimosso"); return; }
+    BAN.ban = ban;
+    renderBanInfo();
+  }, function(e){ console.warn("Ascolto ban", e); });
+}
+function onBanRemoved(how){
+  if(!BAN.active || BAN.removed) return;
+  BAN.removed = true;
+  var sheet = $("banSheet");
+  sheet.classList.add("removed");
+  $("banBigIco").textContent = "🎉";
+  $("banTitle").innerHTML = "BAN<br>RIMOSSO!";
+  $("banCountdown").style.display = "";
+  renderBanInfo();
+  $("banCountdown").innerHTML = how === "scaduto"
+    ? "⏰ Il tempo del ban è finito (<b>" + banDaysText(BAN.ban && BAN.ban.durationDays)
+      + "</b>): il ban è <b>scaduto</b>! Bentornato! 🎉"
+    : "👑 L'Admin ti ha <b>tolto il ban</b>! Bentornato! 🎉";
+  setBanChatStatus("🎉 Ban rimosso! Premi <b>ENTRA NEL GIOCO ▶️</b> qui sopra. "
+    + "Mi raccomando: rispetta le regole! 🙏", "ok");
+  $("banInput").disabled = true;
+  $("btnBanSend").disabled = true;
+  sfx("unlock");
+  toast("🎉 <b>BAN RIMOSSO!</b> Puoi rientrare in gioco! ⚔️");
+}
+/* Mentre giochi: se l'Admin ti banna, la schermata BAN esce subito. */
+function startBanWatcher(){
+  if(!ONLINE.db || !currentUser || !currentUser.online) return;
+  if(isAdminUser()) return; /* 👑 Andre29 non si puo' bannare */
+  var uid = currentUser.key;
+  if(BAN.unsubBan){ try{ BAN.unsubBan(); }catch(e){} BAN.unsubBan = null; }
+  BAN.unsubBan = ONLINE.db.collection("bans").doc(uid).onSnapshot(function(snap){
+    if(BAN.active) return;
+    if(!currentUser || currentUser.key !== uid) return;
+    var ban = snap.exists ? normalizeBan(snap.data()) : null;
+    if(!isBanActive(ban)) return;
+    var acc = { uid:uid, name:currentUser.name, email:currentUser.email || "",
+      save:currentSaveObject() };
+    try{ cloudSaveNow(); }catch(e){}
+    if(MP.active) mpLeaveRoom();
+    stopOnlineListeners();
+    currentUser = null;
+    refreshAccountUi();
+    showBanScreen(acc, ban);
+    toast("🚫 Sei stato <b>bannato</b> dall'Admin! Leggi la ragione qui sotto 👇");
+  }, function(e){ console.warn("Controllo ban in diretta", e); });
+}
+function setBanChatStatus(html, kind){
+  var el = $("banChatStatus");
+  el.innerHTML = html;
+  el.className = "ban-chat-status" + (kind ? " " + kind : "");
+}
+function banAppealRef(){ return ONLINE.db.collection("banAppeals").doc(BAN.uid); }
+function banAppealPayload(status){
+  var ban = BAN.ban || {};
+  return {
+    uid: BAN.uid, name: BAN.name, nameKey: nameKey(BAN.name), email: BAN.email,
+    status: status || "open",
+    banReason: ban.reason || "", permanent: !!ban.permanent,
+    durationDays: ban.permanent ? null : (ban.durationDays || null),
+    days: ban.permanent ? null : (ban.durationDays || null),
+    banCreatedAtMs: ban.createdAtMs || 0,
+    banExpiresAtMs: ban.permanent ? null : (ban.expiresAtMs || null),
+    updatedAtMs: Date.now(),
+    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+  };
+}
+function checkExistingAppeal(){
+  if(!ONLINE.db || !BAN.uid) return;
+  banAppealRef().get().then(function(snap){
+    if(!BAN.active || BAN.removed || !snap.exists) return;
+    var v = snap.data() || {};
+    BAN.appealLoaded = true;
+    BAN.appealStatus = String(v.status || "open");
+    $("btnBanAppeal").textContent = "💬 CONTINUA LA CONVERSAZIONE COL ADMIN";
+    openBanChat(false);
+  }).catch(function(e){ console.warn("Conversazione appeal", e); });
+}
+/* Pulsante verde: crea/apre la conversazione col Admin. */
+function requestBanRemoval(){
+  if(!BAN.active || BAN.removed || !ONLINE.db || BAN.sending) return;
+  var btn = $("btnBanAppeal");
+  btn.disabled = true;
+  btn.textContent = "⏳ Apro la conversazione…";
+  banAppealRef().get().then(function(snap){
+    var now = Date.now();
+    if(!snap.exists){
+      var payload = banAppealPayload("open");
+      payload.createdAtMs = now;
+      payload.createdAt = firebase.firestore.FieldValue.serverTimestamp();
+      payload.lastMessageAtMs = now;
+      payload.lastMessageText = "";
+      payload.lastSender = "player";
+      payload.unreadForAdmin = true;
+      payload.unreadForPlayer = false;
+      return banAppealRef().set(payload).then(function(){ return "created"; });
+    }
+    var v = snap.data() || {};
+    var reopen = ["closed","rejected","accepted"].indexOf(String(v.status || "")) >= 0;
+    var upd = banAppealPayload("open");
+    upd.unreadForAdmin = true;
+    upd.unreadForPlayer = false;
+    return banAppealRef().update(upd).then(function(){ return reopen ? "reopened" : "open"; });
+  }).then(function(how){
+    btn.disabled = false;
+    btn.textContent = "💬 CONTINUA LA CONVERSAZIONE COL ADMIN";
+    BAN.appealLoaded = true;
+    BAN.appealStatus = "open";
+    openBanChat(true);
+    sfx("unlock");
+    if(how === "created" || how === "reopened"){
+      var ban = BAN.ban || {};
+      sendBanMessage("🙏 Ciao Admin, sono " + BAN.name
+        + ". Richiedo il rimuovo del mio ban"
+        + (ban.permanent ? " permanente ♾️" : " di " + banDaysText(ban.durationDays) + " 📅")
+        + (ban.reason ? " (ragione: " + ban.reason + ")" : "")
+        + ". Possiamo parlarne qui? 💬", true);
+    }
+    setTimeout(function(){
+      $("banChat").scrollIntoView({ behavior:"smooth", block:"start" });
+    }, 60);
+  }).catch(function(e){
+    btn.disabled = false;
+    btn.textContent = "🙏 RICHIEDI IL RIMUOVO";
+    sfx("error");
+    $("banChat").classList.add("on");
+    setBanChatStatus("😢 Conversazione non aperta: " + escHtml(firebaseErrorText(e).replace(/<[^>]+>/g, ""))
+      + "<br>Se dice che Firebase ha bloccato l'operazione, vanno pubblicate le nuove "
+      + "regole <b>bans / banAppeals</b> (istruzioni nel file assets). Riprova tra un po'! 📶", "bad");
+  });
+}
+function openBanChat(focusInput){
+  $("banChat").classList.add("on");
+  var closed = ["closed","rejected"].indexOf(BAN.appealStatus) >= 0;
+  $("banInput").disabled = closed || BAN.removed;
+  $("btnBanSend").disabled = closed || BAN.removed;
+  if(BAN.appealStatus === "accepted")
+    setBanChatStatus("✅ L'Admin ha <b>accettato</b> la tua richiesta! 🎉", "ok");
+  else if(closed)
+    setBanChatStatus("🔒 L'Admin ha <b>chiuso</b> questa conversazione. "
+      + "Premi <b>🙏 RICHIEDI IL RIMUOVO</b> qui sopra per riaprirla.", "bad");
+  else
+    setBanChatStatus("⏳ Richiesta inviata! L'Admin ti risponde <b>qui</b> dal suo sito. "
+      + "Scrivi educato e spiega bene 🙏", "");
+  startBanChatListeners();
+  if(focusInput && !$("banInput").disabled)
+    setTimeout(function(){ try{ $("banInput").focus(); }catch(e){} }, 350);
+}
+function startBanChatListeners(){
+  if(!ONLINE.db || !BAN.uid) return;
+  if(BAN.unsubAppeal){ try{ BAN.unsubAppeal(); }catch(e){} BAN.unsubAppeal = null; }
+  if(BAN.unsubMsgs){ try{ BAN.unsubMsgs(); }catch(e){} BAN.unsubMsgs = null; }
+  BAN.unsubAppeal = banAppealRef().onSnapshot(function(snap){
+    if(!BAN.active || !snap.exists) return;
+    var v = snap.data() || {};
+    var status = String(v.status || "open");
+    if(status === BAN.appealStatus) return;
+    BAN.appealStatus = status;
+    if(BAN.removed) return;
+    if(status === "accepted"){
+      setBanChatStatus("✅ L'Admin ha <b>accettato</b> la tua richiesta! "
+        + "Appena toglie il ban esce il pulsante per rientrare 🎉", "ok");
+      sfx("unlock");
+    } else if(status === "closed" || status === "rejected"){
+      setBanChatStatus("🔒 L'Admin ha <b>chiuso</b> questa conversazione"
+        + (status === "rejected" ? " e ha <b>rifiutato</b> la richiesta 😢" : "")
+        + ". Premi <b>🙏 RICHIEDI IL RIMUOVO</b> qui sopra per riaprirla.", "bad");
+      $("banInput").disabled = true;
+      $("btnBanSend").disabled = true;
+    } else {
+      setBanChatStatus("💬 Conversazione aperta col Admin 👑 Scrivi qui sotto!", "");
+      $("banInput").disabled = false;
+      $("btnBanSend").disabled = false;
+    }
+  }, function(e){ console.warn("Stato appeal", e); });
+  BAN.unsubMsgs = banAppealRef().collection("messages").limit(200)
+    .onSnapshot(function(snap){
+      if(!BAN.active) return;
+      renderBanMessages(snap.docs.map(function(d){
+        var v = d.data() || {};
+        return {
+          text: String(v.text || v.message || ""),
+          role: String(v.senderRole || v.role || v.from || "player").toLowerCase(),
+          name: String(v.senderName || v.name || ""),
+          tsMs: banTsMs(v.tsMs) || banTsMs(v.ts) || banTsMs(v.createdAtMs) || banTsMs(v.createdAt)
+        };
+      }).filter(function(m){ return m.text; })
+        .sort(function(a, b){ return (a.tsMs || 0) - (b.tsMs || 0); }));
+      /* segna come letti i messaggi dell'Admin */
+      banAppealRef().update({ unreadForPlayer:false }).catch(function(){});
+    }, function(e){
+      console.warn("Messaggi appeal", e);
+      setBanChatStatus("😢 Non riesco a leggere la conversazione: "
+        + escHtml(firebaseErrorText(e).replace(/<[^>]+>/g, "")), "bad");
+    });
+}
+function renderBanMessages(msgs){
+  var box = $("banMsgs");
+  if(!msgs.length){
+    box.innerHTML = '<div class="ban-msg empty">💬 Nessun messaggio ancora.<br>'
+      + 'Scrivi tu per primo all\'Admin qui sotto! 👇</div>';
+    return;
+  }
+  box.innerHTML = msgs.map(function(m){
+    var admin = m.role === "admin" || m.role === "owner";
+    var when = m.tsMs
+      ? new Date(m.tsMs).toLocaleDateString("it-IT", { day:"numeric", month:"short" })
+        + " " + new Date(m.tsMs).toLocaleTimeString("it-IT", { hour:"2-digit", minute:"2-digit" })
+      : "";
+    return '<div class="ban-msg ' + (admin ? "admin" : "me") + '">'
+      + '<span class="who-lbl">' + (admin ? "👑 Admin" + (m.name ? " · " + escHtml(m.name) : "")
+                                         : "👤 Tu" + (m.name ? " · " + escHtml(m.name) : "")) + "</span>"
+      + escHtml(m.text)
+      + (when ? '<span class="when">' + escHtml(when) + "</span>" : "")
+      + "</div>";
+  }).join("");
+  box.scrollTop = box.scrollHeight;
+}
+function sendBanMessage(text, auto){
+  text = String(text || "").trim().slice(0, 500);
+  if(!text || !BAN.active || BAN.removed || !ONLINE.db || BAN.sending) return;
+  BAN.sending = true;
+  $("btnBanSend").disabled = true;
+  var now = Date.now();
+  var batch = ONLINE.db.batch();
+  batch.set(banAppealRef().collection("messages").doc(), {
+    senderUid: BAN.uid, senderName: BAN.name, senderRole: "player",
+    text: text, tsMs: now, createdAtMs: now,
+    ts: firebase.firestore.FieldValue.serverTimestamp()
+  });
+  var upd = banAppealPayload("open");
+  upd.lastMessageAtMs = now;
+  upd.lastMessageText = text;
+  upd.lastSender = "player";
+  upd.unreadForAdmin = true;
+  upd.unreadForPlayer = false;
+  batch.update(banAppealRef(), upd);
+  batch.commit().then(function(){
+    BAN.sending = false;
+    $("btnBanSend").disabled = false;
+    if(!auto) $("banInput").value = "";
+    sfx("select");
+    setBanChatStatus("✅ Messaggio mandato all'Admin! 👑 "
+      + "La sua risposta arriva <b>qui</b> in questa chat 💬", "ok");
+  }).catch(function(e){
+    BAN.sending = false;
+    $("btnBanSend").disabled = false;
+    sfx("error");
+    setBanChatStatus("😢 Messaggio non mandato: "
+      + escHtml(firebaseErrorText(e).replace(/<[^>]+>/g, ""))
+      + " Controlla internet e riprova! 📶", "bad");
+  });
+}
+$("btnBanAppeal").addEventListener("click", function(){
+  sfx("select");
+  if($("banChat").classList.contains("on") && BAN.appealLoaded
+     && ["closed","rejected"].indexOf(BAN.appealStatus) < 0){
+    $("banChat").scrollIntoView({ behavior:"smooth", block:"start" });
+    setTimeout(function(){ try{ $("banInput").focus(); }catch(e){} }, 350);
+    return;
+  }
+  requestBanRemoval();
+});
+$("btnBanSend").addEventListener("click", function(){
+  sendBanMessage($("banInput").value, false);
+});
+$("banInput").addEventListener("keydown", function(ev){
+  if(ev.key === "Enter"){ ev.preventDefault(); sendBanMessage($("banInput").value, false); }
+});
+document.querySelectorAll("[data-ban-phrase]").forEach(function(chip){
+  chip.addEventListener("click", function(){
+    sendBanMessage(chip.getAttribute("data-ban-phrase"), false);
+  });
+});
+$("btnBanEnter").addEventListener("click", function(){
+  if(!BAN.uid) return;
+  var uid = BAN.uid, name = BAN.name, email = BAN.email, save = BAN.save;
+  stopBanListeners();
+  BAN.active = false; BAN.removed = false; BAN.uid = null; BAN.ban = null;
+  $("ovBan").classList.remove("on");
+  sfx("unlock");
+  /* Ricarica i progressi freschi online, poi entra. */
+  var user = ONLINE.auth && ONLINE.auth.currentUser;
+  var enter = function(sv){
+    enterAccount(uid, name, false, sv || save || defaultSave(),
+      "🎉 <b>Ban rimosso!</b> Bentornato <b>" + escHtml(name)
+      + "</b>! Mi raccomando: rispetta le regole 🙏",
+      { online:true, email:email });
+  };
+  if(user && user.uid === uid)
+    loadOnlineAccount(user).then(function(acc){ enter(acc ? acc.save : null); })
+      .catch(function(){ enter(null); });
+  else enter(null);
+});
+$("btnBanLogout").addEventListener("click", function(){
+  pauseMusic();
+  stopBanListeners();
+  BAN.active = false; BAN.removed = false; BAN.uid = null; BAN.ban = null;
+  $("ovBan").classList.remove("on");
+  if(ONLINE.auth) ONLINE.auth.signOut().catch(function(){});
+  currentUser = null;
+  refreshAccountUi();
+  setAuthMode("login");
+  $("ovAuth").classList.add("on");
+  sfx("select");
+});
+
+/* ============================================================
+   👑🚫 PANNELLO ADMIN: BANNA, SBANNA E RISPONDI ALLE CHAT
+   Stessi dati del sito Admin (Firestore bans + banAppeals):
+   da qui Andrea banna con ragione e durata (30 giorni o
+   permanente), vede i bannati, li sbanna e risponde alle
+   richieste "Richiedi il rimuovo" dei giocatori.
+   ============================================================ */
+function admBanOnline(){
+  return !!(isAdminUser() && currentUser && currentUser.online
+    && ONLINE.enabled && ONLINE.db && !ONLINE.failed);
+}
+function admBanMsg(html, ok){
+  var el = $("admBanMsg");
+  el.innerHTML = html || "";
+  el.className = "gift-msg" + (html ? " on " + (ok ? "ok" : "err") : "");
+}
+function admBanResetArm(){
+  ADMBAN.arm = null;
+  if(ADMBAN.armTimer){ clearTimeout(ADMBAN.armTimer); ADMBAN.armTimer = null; }
+  $("btnAdmBan").textContent = "🚫 BANNA IL GIOCATORE";
+}
+function admBanSetDuration(days){
+  ADMBAN.permanent = days === "perm";
+  if(!ADMBAN.permanent) ADMBAN.days = Math.max(1, Math.floor(Number(days)) || 30);
+  document.querySelectorAll("[data-adm-ban-days]").forEach(function(btn){
+    btn.classList.toggle("sel", !ADMBAN.permanent
+      && Number(btn.getAttribute("data-adm-ban-days")) === ADMBAN.days);
+  });
+  $("admBanPerm").classList.toggle("sel", ADMBAN.permanent);
+  admBanResetArm();
+  sfx("select");
+}
+function admBanPlayers(){
+  return (ONLINE.players || []).filter(function(pl){
+    return pl.key && currentUser && pl.key !== currentUser.key && !isAndre29(pl.name);
+  });
+}
+function loadAdminBanPanel(){
+  if(!isAdminUser()) return;
+  admBanResetArm();
+  var sel = $("admBanPlayer");
+  var players = admBanPlayers();
+  if(!admBanOnline()){
+    sel.innerHTML = '<option value="">☁️ Serve il tuo account ONLINE Andre29</option>';
+    $("admBanNote").innerHTML = "☁️ Per bannare serve entrare con l'account <b>online</b> "
+      + "<b>Andre29 👑</b> e internet: i ban valgono su <b>tutti i telefoni</b>.";
+    $("admBanList").innerHTML = '<div class="adm-empty">☁️ Entra online come Andre29 per vedere i bannati.</div>';
+    $("admAppealList").innerHTML = '<div class="adm-empty">☁️ Entra online come Andre29 per vedere le chat 💬</div>';
+    return;
+  }
+  $("admBanNote").innerHTML = "Scegli il giocatore, scrivi la <b>ragione</b> e la <b>durata</b>: "
+    + "a lui esce la schermata <b>BAN 🚫</b> con sotto <b>🙏 RICHIEDI IL RIMUOVO</b> e la chat con te 💬";
+  sel.innerHTML = players.length
+    ? players.map(function(pl){
+        return '<option value="' + escHtml(pl.key) + '">👤 ' + escHtml(pl.name)
+          + " · 🏆 " + fmt(pl.trophies || 0) + "</option>";
+      }).join("")
+    : '<option value="">⏳ Nessun giocatore online trovato… premi Aggiorna</option>';
+  refreshAdminBans();
+  refreshAdminAppeals();
+}
+function refreshAdminBans(){
+  if(!admBanOnline()) return;
+  ONLINE.db.collection("bans").get().then(function(snap){
+    ADMBAN.bans = snap.docs.map(function(d){
+      var v = d.data() || {};
+      return { uid:d.id, name:String(v.name || "Giocatore"), email:String(v.email || ""),
+        ban:normalizeBan(v) };
+    }).filter(function(r){ return isBanActive(r.ban); })
+      .sort(function(a, b){ return (b.ban.createdAtMs || 0) - (a.ban.createdAtMs || 0); });
+    renderAdminBans();
+  }).catch(function(e){
+    $("admBanList").innerHTML = '<div class="adm-empty">😢 Bannati non caricati: '
+      + escHtml(firebaseErrorText(e).replace(/<[^>]+>/g, ""))
+      + "<br>Se Firebase blocca, pubblica le nuove regole <b>bans / banAppeals</b> 📋</div>";
+  });
+}
+function renderAdminBans(){
+  var box = $("admBanList");
+  if(!ADMBAN.bans.length){
+    box.innerHTML = '<div class="adm-empty">✅ Nessun giocatore bannato ora. Tutti liberi! 🎉</div>';
+    return;
+  }
+  box.innerHTML = ADMBAN.bans.map(function(r){
+    var b = r.ban;
+    return '<div class="adm-ban-row"><b>🚫 ' + escHtml(r.name) + "</b>"
+      + "<p>📋 Ragione: <b>" + escHtml(b.reason || "—") + "</b><br>"
+      + (b.permanent ? "♾️ <b>PERMANENTE</b>"
+                     : "📅 " + banDaysText(b.durationDays) + " · scade il <b>"
+                       + escHtml(banFmtDate(b.expiresAtMs)) + "</b>")
+      + (b.createdAtMs ? "<br>🗓️ Bannato il " + escHtml(banFmtDate(b.createdAtMs)) : "")
+      + '</p><button type="button" class="small-btn" data-adm-unban="' + escHtml(r.uid)
+      + '" data-adm-unban-name="' + escHtml(r.name) + '">✅ SBANNA ' + escHtml(r.name) + "</button></div>";
+  }).join("");
+  box.querySelectorAll("[data-adm-unban]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      adminUnban(btn.getAttribute("data-adm-unban"),
+        btn.getAttribute("data-adm-unban-name"), false);
+    });
+  });
+}
+function refreshAdminAppeals(){
+  if(!admBanOnline()) return;
+  ONLINE.db.collection("banAppeals").get().then(function(snap){
+    ADMBAN.appeals = snap.docs.map(function(d){
+      var v = d.data() || {};
+      return { uid:d.id, name:String(v.name || "Giocatore"),
+        status:String(v.status || "open"),
+        lastMessageText:String(v.lastMessageText || ""),
+        lastMessageAtMs:banTsMs(v.lastMessageAtMs) || banTsMs(v.updatedAtMs),
+        lastSender:String(v.lastSender || ""),
+        unread:!!v.unreadForAdmin, permanent:!!v.permanent,
+        durationDays:normalizeBan(v).durationDays,
+        banReason:String(v.banReason || "") };
+    }).sort(function(a, b){ return (b.lastMessageAtMs || 0) - (a.lastMessageAtMs || 0); });
+    renderAdminAppeals();
+  }).catch(function(e){
+    $("admAppealList").innerHTML = '<div class="adm-empty">😢 Chat non caricate: '
+      + escHtml(firebaseErrorText(e).replace(/<[^>]+>/g, ""))
+      + "<br>Se Firebase blocca, pubblica le nuove regole <b>bans / banAppeals</b> 📋</div>";
+  });
+}
+function admAppealStatusText(st){
+  return st === "accepted" ? "✅ Accettata"
+    : st === "closed" ? "🔒 Chiusa"
+    : st === "rejected" ? "❌ Rifiutata" : "💬 Aperta";
+}
+function renderAdminAppeals(){
+  var box = $("admAppealList");
+  if(!ADMBAN.appeals.length){
+    box.innerHTML = '<div class="adm-empty">💬 Nessuna richiesta di rimuovo ancora.</div>';
+    return;
+  }
+  box.innerHTML = ADMBAN.appeals.map(function(a){
+    var when = a.lastMessageAtMs
+      ? new Date(a.lastMessageAtMs).toLocaleDateString("it-IT", { day:"numeric", month:"short" })
+        + " " + new Date(a.lastMessageAtMs).toLocaleTimeString("it-IT", { hour:"2-digit", minute:"2-digit" })
+      : "";
+    return '<button type="button" class="adm-appeal-row' + (a.unread ? " unread" : "")
+      + '" data-adm-appeal="' + escHtml(a.uid) + '" data-adm-appeal-name="' + escHtml(a.name) + '">'
+      + '<span style="font-size:28px">' + (a.unread ? "🔔" : "💬") + "</span>"
+      + '<span class="grow">' + escHtml(a.name)
+      + (a.unread ? '<span class="new-badge">NUOVO</span>' : "")
+      + "<small>" + admAppealStatusText(a.status)
+      + (a.permanent ? " · ban ♾️ permanente" : " · ban 📅 " + banDaysText(a.durationDays))
+      + (a.banReason ? " · 📋 " + escHtml(a.banReason) : "")
+      + (a.lastMessageText ? "<br>" + (a.lastSender === "admin" ? "👑 Tu: " : "👤 Lui: ")
+          + escHtml(a.lastMessageText) : "")
+      + (when ? "<br>🕐 " + escHtml(when) : "")
+      + "</small></span><span>➤</span></button>";
+  }).join("");
+  box.querySelectorAll("[data-adm-appeal]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      openAdminAppeal(btn.getAttribute("data-adm-appeal"),
+        btn.getAttribute("data-adm-appeal-name"));
+    });
+  });
+}
+function adminBanPlayer(){
+  if(!admBanOnline()){
+    admBanMsg("☁️ Per bannare entra con l'account <b>online Andre29 👑</b> e internet!", false);
+    sfx("error"); return;
+  }
+  var uid = $("admBanPlayer").value;
+  var player = admBanPlayers().filter(function(pl){ return pl.key === uid; })[0];
+  var reason = String($("admBanReason").value || "").trim().slice(0, 200);
+  if(!player){
+    admBanMsg("👆 Scegli dalla lista il <b>giocatore</b> da bannare!", false);
+    sfx("error"); return;
+  }
+  if(reason.length < 3){
+    admBanMsg("📋 Scrivi la <b>ragione</b> del ban (la vede il giocatore nella schermata BAN)!", false);
+    sfx("error");
+    try{ $("admBanReason").focus(); }catch(e){}
+    return;
+  }
+  var armKey = uid + "|" + reason + "|" + (ADMBAN.permanent ? "perm" : ADMBAN.days);
+  if(ADMBAN.arm !== armKey){
+    ADMBAN.arm = armKey;
+    $("btnAdmBan").textContent = "⚠️ SICURO? PREMI DI NUOVO: BANNA " + player.name
+      + (ADMBAN.permanent ? " PER SEMPRE ♾️" : " PER " + banDaysText(ADMBAN.days).toUpperCase() + " 📅");
+    admBanMsg("⚠️ Stai per bannare <b>" + escHtml(player.name) + "</b> "
+      + (ADMBAN.permanent ? "<b>permanente ♾️</b>" : "per <b>" + banDaysText(ADMBAN.days) + " 📅</b>")
+      + ". Ragione: <b>" + escHtml(reason) + "</b>. Premi di nuovo il pulsante rosso per confermare!", false);
+    sfx("error");
+    clearTimeout(ADMBAN.armTimer);
+    ADMBAN.armTimer = setTimeout(admBanResetArm, 7000);
+    return;
+  }
+  admBanResetArm();
+  var now = Date.now();
+  var btn = $("btnAdmBan");
+  btn.disabled = true;
+  btn.textContent = "⏳ Sto bannando…";
+  ONLINE.db.collection("bans").doc(uid).set({
+    uid: uid, name: player.name, nameKey: nameKey(player.name), email: "",
+    reason: reason, permanent: ADMBAN.permanent,
+    durationDays: ADMBAN.permanent ? null : ADMBAN.days,
+    days: ADMBAN.permanent ? null : ADMBAN.days,
+    active: true, status: "active",
+    createdAtMs: now, createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+    expiresAtMs: ADMBAN.permanent ? null : now + ADMBAN.days * 86400000,
+    bannedBy: currentUser.name, bannedByUid: currentUser.key,
+    updatedAtMs: now, updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+  }).then(function(){
+    btn.disabled = false;
+    admBanResetArm();
+    $("admBanReason").value = "";
+    sfx("tower");
+    admBanMsg("🚫 <b>" + escHtml(player.name) + "</b> bannato "
+      + (ADMBAN.permanent ? "<b>permanente ♾️</b>" : "per <b>" + banDaysText(ADMBAN.days) + " 📅</b>")
+      + "! Ragione: <b>" + escHtml(reason) + "</b>. "
+      + "A lui esce la schermata BAN con <b>🙏 RICHIEDI IL RIMUOVO</b> e la chat con te 💬", true);
+    toast("🚫 Hai bannato <b>" + escHtml(player.name) + "</b>!");
+    refreshAdminBans();
+  }).catch(function(e){
+    btn.disabled = false;
+    admBanResetArm();
+    sfx("error");
+    admBanMsg("😢 Ban non riuscito: " + escHtml(firebaseErrorText(e).replace(/<[^>]+>/g, ""))
+      + "<br>Se Firebase blocca, pubblica le nuove regole <b>bans / banAppeals</b> 📋", false);
+  });
+}
+function adminUnban(uid, name, fromAppeal){
+  if(!admBanOnline() || !uid) return;
+  var now = Date.now();
+  var batch = ONLINE.db.batch();
+  batch.set(ONLINE.db.collection("bans").doc(uid), {
+    active:false, status:"removed", removedAtMs:now,
+    removedBy:currentUser.name, removedByUid:currentUser.key,
+    updatedAtMs:now, updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+  }, { merge:true });
+  batch.set(ONLINE.db.collection("banAppeals").doc(uid), {
+    status:"accepted", unreadForPlayer:true, unreadForAdmin:false,
+    updatedAtMs:now, updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+  }, { merge:true });
+  batch.commit().then(function(){
+    sfx("unlock");
+    admBanMsg("✅ <b>" + escHtml(name || "Giocatore") + "</b> sbannato! 🎉 "
+      + "Può rientrare subito in gioco ⚔️", true);
+    toast("✅ Hai sbannato <b>" + escHtml(name || "il giocatore") + "</b>! 🎉");
+    refreshAdminBans();
+    refreshAdminAppeals();
+    if(fromAppeal && ADMBAN.appealUid === uid)
+      $("admAppealStatus").innerHTML = "✅ Richiesta <b>accettata</b> e ban tolto! 🎉";
+      $("admAppealStatus").className = "ban-chat-status ok";
+  }).catch(function(e){
+    sfx("error");
+    admBanMsg("😢 Sbanno non riuscito: " + escHtml(firebaseErrorText(e).replace(/<[^>]+>/g, "")), false);
+  });
+}
+function openAdminAppeal(uid, name){
+  if(!admBanOnline() || !uid) return;
+  ADMBAN.appealUid = uid;
+  ADMBAN.appealName = name || "Giocatore";
+  $("admAppealChat").classList.add("on");
+  $("admAppealTitle").textContent = "💬 Chat con " + ADMBAN.appealName;
+  $("admAppealStatus").className = "ban-chat-status";
+  $("admAppealStatus").innerHTML = "💬 Tu sei l'<b>Admin 👑</b>: rispondi qui, "
+    + "<b>" + escHtml(ADMBAN.appealName) + "</b> legge dal gioco.";
+  $("admAppealMsgs").innerHTML = '<div class="ban-msg empty">⏳ Carico la conversazione…</div>';
+  ONLINE.db.collection("banAppeals").doc(uid)
+    .update({ unreadForAdmin:false }).catch(function(){});
+  if(ADMBAN.unsubMsgs){ try{ ADMBAN.unsubMsgs(); }catch(e){} ADMBAN.unsubMsgs = null; }
+  ADMBAN.unsubMsgs = ONLINE.db.collection("banAppeals").doc(uid)
+    .collection("messages").limit(200)
+    .onSnapshot(function(snap){
+      var msgs = snap.docs.map(function(d){
+        var v = d.data() || {};
+        return { text:String(v.text || v.message || ""),
+          role:String(v.senderRole || v.role || v.from || "player").toLowerCase(),
+          name:String(v.senderName || v.name || ""),
+          tsMs:banTsMs(v.tsMs) || banTsMs(v.ts) || banTsMs(v.createdAtMs) || banTsMs(v.createdAt) };
+      }).filter(function(m){ return m.text; })
+        .sort(function(a, b){ return (a.tsMs || 0) - (b.tsMs || 0); });
+      var box = $("admAppealMsgs");
+      box.innerHTML = msgs.length ? msgs.map(function(m){
+        var admin = m.role === "admin" || m.role === "owner";
+        var when = m.tsMs
+          ? new Date(m.tsMs).toLocaleDateString("it-IT", { day:"numeric", month:"short" })
+            + " " + new Date(m.tsMs).toLocaleTimeString("it-IT", { hour:"2-digit", minute:"2-digit" })
+          : "";
+        return '<div class="ban-msg ' + (admin ? "admin" : "me") + '">'
+          + '<span class="who-lbl">' + (admin ? "👑 Tu (Admin)" : "👤 " + escHtml(m.name || ADMBAN.appealName)) + "</span>"
+          + escHtml(m.text)
+          + (when ? '<span class="when">' + escHtml(when) + "</span>" : "") + "</div>";
+      }).join("")
+      : '<div class="ban-msg empty">💬 Nessun messaggio ancora.</div>';
+      box.scrollTop = box.scrollHeight;
+    }, function(e){
+      $("admAppealStatus").className = "ban-chat-status bad";
+      $("admAppealStatus").innerHTML = "😢 Chat non caricata: "
+        + escHtml(firebaseErrorText(e).replace(/<[^>]+>/g, ""));
+    });
+  setTimeout(function(){
+    $("admAppealChat").scrollIntoView({ behavior:"smooth", block:"start" });
+  }, 60);
+  sfx("select");
+}
+function closeAdminAppealChat(){
+  if(ADMBAN.unsubMsgs){ try{ ADMBAN.unsubMsgs(); }catch(e){} ADMBAN.unsubMsgs = null; }
+  ADMBAN.appealUid = null;
+  $("admAppealChat").classList.remove("on");
+}
+function adminSendAppealMessage(text){
+  text = String(text || "").trim().slice(0, 500);
+  if(!text || !ADMBAN.appealUid || !admBanOnline() || ADMBAN.sending) return;
+  ADMBAN.sending = true;
+  $("btnAdmAppealSend").disabled = true;
+  var uid = ADMBAN.appealUid, now = Date.now();
+  var ref = ONLINE.db.collection("banAppeals").doc(uid);
+  var batch = ONLINE.db.batch();
+  batch.set(ref.collection("messages").doc(), {
+    senderUid: currentUser.key, senderName: currentUser.name, senderRole: "admin",
+    text: text, tsMs: now, createdAtMs: now,
+    ts: firebase.firestore.FieldValue.serverTimestamp()
+  });
+  batch.set(ref, {
+    status:"open", lastMessageAtMs:now, lastMessageText:text, lastSender:"admin",
+    unreadForPlayer:true, unreadForAdmin:false,
+    updatedAtMs:now, updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+  }, { merge:true });
+  batch.commit().then(function(){
+    ADMBAN.sending = false;
+    $("btnAdmAppealSend").disabled = false;
+    $("admAppealInput").value = "";
+    sfx("select");
+    refreshAdminAppeals();
+  }).catch(function(e){
+    ADMBAN.sending = false;
+    $("btnAdmAppealSend").disabled = false;
+    sfx("error");
+    $("admAppealStatus").className = "ban-chat-status bad";
+    $("admAppealStatus").innerHTML = "😢 Risposta non mandata: "
+      + escHtml(firebaseErrorText(e).replace(/<[^>]+>/g, ""));
+  });
+}
+$("btnAdmin").addEventListener("click", function(){
+  if(isAdminUser()) loadAdminBanPanel();
+});
+$("btnAdminClose").addEventListener("click", closeAdminAppealChat);
+document.querySelectorAll("[data-adm-ban-days]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    admBanSetDuration(Number(btn.getAttribute("data-adm-ban-days")));
+  });
+});
+$("admBanPerm").addEventListener("click", function(){ admBanSetDuration("perm"); });
+$("btnAdmBan").addEventListener("click", adminBanPlayer);
+$("admBanPlayer").addEventListener("change", admBanResetArm);
+$("admBanReason").addEventListener("input", admBanResetArm);
+document.querySelectorAll("[data-adm-reason]").forEach(function(chip){
+  chip.addEventListener("click", function(){
+    $("admBanReason").value = chip.getAttribute("data-adm-reason");
+    admBanResetArm();
+    sfx("select");
+  });
+});
+$("btnAdmBanRefresh").addEventListener("click", function(){
+  sfx("select");
+  loadAdminBanPanel();
+  admBanMsg("🔄 Bannati e chat aggiornati!", true);
+});
+$("btnAdmAppealSend").addEventListener("click", function(){
+  adminSendAppealMessage($("admAppealInput").value);
+});
+$("admAppealInput").addEventListener("keydown", function(ev){
+  if(ev.key === "Enter"){ ev.preventDefault(); adminSendAppealMessage($("admAppealInput").value); }
+});
+document.querySelectorAll("[data-adm-phrase]").forEach(function(chip){
+  chip.addEventListener("click", function(){
+    adminSendAppealMessage(chip.getAttribute("data-adm-phrase"));
+  });
+});
+$("btnAdmAppealBack").addEventListener("click", function(){
+  sfx("select");
+  closeAdminAppealChat();
+  refreshAdminAppeals();
+});
+$("btnAdmAppealAccept").addEventListener("click", function(){
+  if(ADMBAN.appealUid) adminUnban(ADMBAN.appealUid, ADMBAN.appealName, true);
+});
+$("btnAdmAppealCloseConv").addEventListener("click", function(){
+  if(!ADMBAN.appealUid || !admBanOnline()) return;
+  var uid = ADMBAN.appealUid, now = Date.now();
+  ONLINE.db.collection("banAppeals").doc(uid).set({
+    status:"closed", unreadForPlayer:true, unreadForAdmin:false,
+    updatedAtMs:now, updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+  }, { merge:true }).then(function(){
+    sfx("select");
+    $("admAppealStatus").className = "ban-chat-status bad";
+    $("admAppealStatus").innerHTML = "🔒 Conversazione <b>chiusa</b>. Il ban resta attivo.";
+    refreshAdminAppeals();
+  }).catch(function(e){
+    sfx("error");
+    $("admAppealStatus").className = "ban-chat-status bad";
+    $("admAppealStatus").innerHTML = "😢 Chiusura non riuscita: "
+      + escHtml(firebaseErrorText(e).replace(/<[^>]+>/g, ""));
+  });
 });
 
 /* ============================================================
