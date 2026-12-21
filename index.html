@@ -6570,7 +6570,7 @@ function claimOnlineGifts(docs){
               updatedAt: firebase.firestore.FieldValue.serverTimestamp() });
             tx.update(giftRef, { claimed:true,
               claimedAt: firebase.firestore.FieldValue.serverTimestamp() });
-            received.push(g.label || "Regalo");
+            received.push(g.label || "Regalo"); if(g.source==="giveaway") window.__giveawayReceipt=g.label||"Premio giveaway";
             return save;
           });
         });
@@ -6583,6 +6583,7 @@ function claimOnlineGifts(docs){
     ONLINE.claiming = false;
     if(received.length){
       renderAll(); sfx("jingle");
+      if(window.__giveawayReceipt){ var d=document.createElement("div"); d.style.cssText="position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.75);display:flex;align-items:center;justify-content:center;padding:18px"; d.innerHTML='<div style="background:#17122b;color:#fff;border:3px solid #f59e0b;border-radius:24px;max-width:400px;width:100%;padding:24px;text-align:center;font-family:system-ui"><div style="font-size:48px">🎉🧾</div><h2>HAI VINTO IL GIVEAWAY!</h2><p style="font-size:18px">Ricevuta giveaway<br><b>'+escHtml(window.__giveawayReceipt)+'</b></p><p>La ricompensa è già nel tuo account ✅</p><button style="background:#f59e0b;border:0;border-radius:14px;padding:14px 28px;font-size:18px;font-weight:900;width:100%">EVVAI 🎉</button></div>'; d.querySelector("button").onclick=function(){d.remove();}; document.body.appendChild(d); window.__giveawayReceipt=null; }
       toast("🎁 Hai ricevuto <b>" + received.length + (received.length === 1 ? " regalo" : " regali")
         + "</b>: <b>" + escHtml(received.join(", ")) + "</b>! 📬");
     }
