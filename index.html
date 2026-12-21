@@ -4168,7 +4168,7 @@ function accountList(){
           : p.cards,
         ranked:(currentUser && p.key === currentUser.key)
           ? normalizeRanked(state.ranked) : normalizeRanked(p.ranked),
-        unlockedCards:p.unlockedCards || [] };
+        discordIcon: !!p.discordIcon, unlockedCards:p.unlockedCards || [] };
     });
   }
   var accounts = loadAccounts();
@@ -4209,7 +4209,7 @@ function renderLeaderboard(){
     row.style.animationDelay = (i * 60) + "ms";
     row.innerHTML = '<span class="rank-pos">' + (medals[i] || "⭐") + "<small>N° " + (i+1) + "</small></span>"
       + '<span class="rank-name">' + (p.isAdmin ? "👑 " : "👤 ") + escHtml(p.name)
-      + (p.isMe ? '<span class="you-badge">TU</span>' : "")
+      + (p.isMe ? '<span class="you-badge">TU</span>' : "") + (p.discordIcon ? ' <span title="Icona Discord sbloccata" style="background:#5865F2;color:#fff;border-radius:999px;padding:1px 7px;font-size:12px;font-weight:900">💬 Discord</span>' : "")
       + "<small>" + (typeof p.level === "number" ? "⭐ Lv. " + p.level + " · " : "")
       + "🃏 " + p.cards + " carte sbloccate" + (p.isAdmin ? " · ADMIN 👑" : "") + "</small></span>"
       + '<span class="rank-trophies">🏆 ' + fmt(p.trophies) + "<small>trofei</small></span>";
@@ -4264,7 +4264,7 @@ function renderRankedLeaderboard(){
     row.innerHTML = '<span class="rank-pos">' + (medals[i] || info.league.icon)
       + "<small>N° " + (i + 1) + "</small></span>"
       + '<span class="rank-name">' + (p.isAdmin ? "👑 " : "👤 ") + escHtml(p.name)
-      + (p.isMe ? '<span class="you-badge">TU</span>' : "")
+      + (p.isMe ? '<span class="you-badge">TU</span>' : "") + (p.discordIcon ? ' <span title="Icona Discord sbloccata" style="background:#5865F2;color:#fff;border-radius:999px;padding:1px 7px;font-size:12px;font-weight:900">💬 Discord</span>' : "")
       + "<small>" + info.league.icon + " " + info.label + " · " + rankedRecordText(p.ranked) + "</small></span>"
       + '<span class="rank-trophies">🏆 ' + fmt(p.ranked.points) + "<small>punti Ranked</small></span>";
     wrap.appendChild(row);
@@ -6520,6 +6520,7 @@ function startOnlineListeners(){
           cards: typeof v.cardsCount === "number" ? v.cardsCount : (v.unlockedCards || []).length,
           ranked: normalizeRanked({ points:v.rankedPoints, wins:v.rankedWins,
             losses:v.rankedLosses, streak:v.rankedStreak, bestPoints:v.rankedBestPoints }),
+          discordIcon: !!v.discordIcon,
           unlockedCards: Array.isArray(v.unlockedCards) ? v.unlockedCards : [] };
       });
       renderLeaderboard(); renderRankedAll(); renderGiftPanel();
